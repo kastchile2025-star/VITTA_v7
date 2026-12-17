@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+debug.log
+node_modules/
+*.pyc
+
+# Original PNG photos and old lists: kept on this computer, not published.
+archivo/

@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" aria-label="Spider-Man, 16 poses">
+  <defs>
+    <linearGradient id="red" x2=".55" y2="1">
+      <stop stop-color="#fa6a61"/><stop offset=".48" stop-color="#d43d42"/><stop offset="1" stop-color="#9d273c"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".55" y2="1">
+      <stop stop-color="#458cd6"/><stop offset=".6" stop-color="#255e9f"/><stop offset="1" stop-color="#18385f"/>
+    </linearGradient>
+    <linearGradient id="lens" x2=".1" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".71" stop-color="#eef7fb"/><stop offset="1" stop-color="#bddbe9"/>
+    </linearGradient>
+    <path id="mask-shape" d="M57 79c2-23 12-41 30-53 21-14 51-15 72-6 25 10 41 34 43 63 3 30-8 59-26 74-14 12-30 18-47 18-20 0-41-8-56-26-13-16-18-40-16-70z"/>
+    <clipPath id="mask-clip"><use href="#mask-shape"/></clipPath>
+    <g id="glove">
+      <path d="M-12-8c3-9 13-11 18-3 6-1 9 3 9 9l1 8c-4 10-22 13-29 5-4-5-2-13 1-19z" fill="url(#red)" stroke-width="3.2"/>
+      <path d="M-11-6q11 6 23 1M-13 2q14 8 28 0m-28 7q12 7 26 0M-5-11l-3 24m9-26 1 27m6-24 3 21" stroke="#712e3b" fill="none" stroke-width="1.45"/>
+    </g>
+    <g id="chest">
+      <path d="M108 82h36l4 8q19 5 23 21l-12 11-10 24 1 11-20 10-24-11 1-12-10-24-13-10q3-14 22-19z" fill="url(#blue)"/>
+      <path d="M109 82h35l4 8q12 3 18 8l-8 7q-18-4-17 37l9 8-20 9-23-9 5-8q5-36-16-38l-8-6q10-6 18-7z" fill="url(#red)" stroke-width="2.4"/>
+      <path d="M95 95q32 13 66 0m-57 7q21 9 47 0m-39 13q15 7 31 0m-32 12q17 9 32 0m-33 12q18 10 36-1m-39 9q21 11 41 0m-20-61 1 70m-14-66 3 61m22-60-3 62" stroke="#762c3d" stroke-width="1.4" fill="none"/>
+      <g transform="translate(128 115)" fill="none" stroke="#212639" stroke-width="2.2">
+        <path d="M-2-4l-7-5-5 2m11 4-8-3-5 6m13-1-8 4-3 7m13-8-5 6 1 6m7-18 7-5 5 2M3-3l8-3 5 6M3 0l8 4 3 7M1 2l5 6-1 6"/>
+        <ellipse cy="1" rx="4.5" ry="7" fill="#212639" stroke="none"/>
+        <circle cy="-5" r="3" fill="#212639" stroke="none"/>
+      </g>
+    </g>
+    <g id="foot">
+      <path d="M-8-9q8-4 16 0l4 11q14 3 14 8-1 7-12 9H-7q-8-2-8-10z" fill="url(#red)" stroke-width="2.8"/>
+      <path d="M-12-3q10 6 23 3M-14 4q17 7 30 0m-29 8q19 7 35-3m-28-17-4 24m10-26 3 28M6-8l7 26" fill="none" stroke="#712e3b" stroke-width="1.35"/>
+    </g>
+    <g id="mask">
+      <use href="#mask-shape" fill="url(#red)" stroke-width="5.2"/>
+      <g clip-path="url(#mask-clip)" fill="none" stroke="#712b3c" stroke-width="2">
+        <path d="M128 102V13m0 89 41-82m-41 82 77-49m-77 49 89 6m-89-6 66 54m-66-54 28 76m-28-76v80m0-80-28 76m28-76-66 54m66-54-89 6m89-6L51 53m77 49L87 20"/>
+        <path d="M101 49q16 10 27 0 14 11 27 0 7 14 21 14-1 13 14 16-2 14 10 22-9 12-5 26-12 2-16 15-13-2-22 8-16-6-29 0-11-6-28 0-10-10-23-8-4-12-16-15 4-13-5-26 14-8 9-22 15-3 15-16 15 0 21-14z"/>
+        <path d="M114 77q7 4 14 0 7 4 14 0 4 7 10 7 0 6 7 8-2 6 4 11-4 5-2 11-6 2-7 7-6-2-12 4-6-3-14 0-7-3-14 0-6-6-12-4-1-5-7-7 2-6-2-11 6-5 4-11 7-2 7-8 6 0 10-7z"/>
+        <path d="M61 118q8 27 34 45m87-10q22-22 24-58" stroke="#c54853" stroke-width="4" opacity=".66"/>
+      </g>
+      <path d="M69 69q6-25 31-37m56-5q21 9 29 25" fill="none" stroke="#ff9381" stroke-width="2.2" opacity=".59"/>
+    </g>
+    <g id="lens-eye">
+      <path d="M69 43c15-7 34 9 48 43 8 18 7 30-4 40-11 9-31 11-43 0-13-12-19-49-10-71 2-6 5-10 9-12z" fill="#181c29" stroke="#181c29" stroke-width="3.3"/>
+      <path d="M73 55c11-4 26 10 37 35 7 16 5 27-5 32-8 4-23 4-30-5-9-10-14-39-7-55 1-4 3-6 5-7z" fill="url(#lens)" stroke="none"/>
+      <path d="M72 68q3-8 9-7" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>
+    </g>
+    <g id="bottle">
+      <path d="M-10-12l4-5H6l4 5 2 24q0 8-6 8H-6q-6 0-6-8z" fill="#a9e1e9"/>
+      <path d="M-9 1q7-3 18 0v10q0 6-4 6H-5q-4 0-4-6z" fill="#4aa8c4" stroke="none"/>
+      <rect x="-8" y="-25" width="16" height="9" rx="3" fill="#28647e"/>
+    </g>
+  </defs>
+  <g transform="translate(16 11) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167.5 115 179 125" fill="none" stroke-width="17"/><path d="M156 101Q167.5 115 179 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M179 125Q166 133 153 145" fill="none" stroke-width="15"/><path d="M179 125Q166 133 153 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(153 145) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(272 11) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 47.94) scale(1 0.53)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167.5 115 179 125" fill="none" stroke-width="17"/><path d="M156 101Q167.5 115 179 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M179 125Q166 133 153 145" fill="none" stroke-width="15"/><path d="M179 125Q166 133 153 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(153 145) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(528 11) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(-7 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167.5 115 179 125" fill="none" stroke-width="17"/><path d="M156 101Q167.5 115 179 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M179 125Q166 133 153 145" fill="none" stroke-width="15"/><path d="M179 125Q166 133 153 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(153 145) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(784 11) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(6 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(5 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167.5 115 179 125" fill="none" stroke-width="17"/><path d="M156 101Q167.5 115 179 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M179 125Q166 133 153 145" fill="none" stroke-width="15"/><path d="M179 125Q166 133 153 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(153 145) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(16 267) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 113.5 179" fill="none" stroke-width="21"/><path d="M113 150Q113 165 113.5 179" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M113.5 179Q110.5 194 112 217" fill="none" stroke-width="18"/><path d="M113.5 179Q110.5 194 112 217" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M108.5 185q4 3 10 1M108 202q4 3 10 0M107 209q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(112 213) rotate(6.5) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 142.5 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 142.5 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M142.5 183Q145.5 198 144 224" fill="none" stroke-width="18"/><path d="M142.5 183Q145.5 198 144 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M137.5 189q4 3 10 1M140 209q4 3 10 0M139 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(144 220) rotate(-6.5) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(2 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(4 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q93.5 114 87 124" fill="none" stroke-width="17"/><path d="M100 101Q93.5 114 87 124" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M87 124Q86.5 135.5 86 151" fill="none" stroke-width="15"/><path d="M87 124Q86.5 135.5 86 151" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M83.5 135.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(86 151) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q164.5 116 173 126" fill="none" stroke-width="17"/><path d="M156 101Q164.5 116 173 126" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M173 126Q164 135.5 155 149" fill="none" stroke-width="15"/><path d="M173 126Q164 135.5 155 149" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M161 135.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(155 149) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(272 267) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      <path d="M113 150Q113 165 109 179" fill="none" stroke-width="21"/><path d="M113 150Q113 165 109 179" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M109 179Q106 194 103 217" fill="none" stroke-width="18"/><path d="M109 179Q106 194 103 217" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M104 185q4 3 10 1M99 202q4 3 10 0M98 209q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(103 213) rotate(2) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 147 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 147 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M147 183Q150 198 153 224" fill="none" stroke-width="18"/><path d="M147 183Q150 198 153 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M142 189q4 3 10 1M149 209q4 3 10 0M148 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(153 220) rotate(-2) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(2 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(4 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q91.5 114 83 124" fill="none" stroke-width="17"/><path d="M100 101Q91.5 114 83 124" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M83 124Q87.5 134 92 148" fill="none" stroke-width="15"/><path d="M83 124Q87.5 134 92 148" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M84.5 134l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(92 148) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q164 114 172 124" fill="none" stroke-width="17"/><path d="M156 101Q164 114 172 124" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M172 124Q166.5 135 161 150" fill="none" stroke-width="15"/><path d="M172 124Q166.5 135 161 150" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163.5 135l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(161 150) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(528 267) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 100.5 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 100.5 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M100.5 183Q97.5 198 86 224" fill="none" stroke-width="18"/><path d="M100.5 183Q97.5 198 86 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M95.5 189q4 3 10 1M82 209q4 3 10 0M81 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(86 220) rotate(-6.5) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 155.5 179" fill="none" stroke-width="21"/><path d="M143 150Q143 165 155.5 179" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M155.5 179Q158.5 194 170 217" fill="none" stroke-width="18"/><path d="M155.5 179Q158.5 194 170 217" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M150.5 185q4 3 10 1M166 202q4 3 10 0M165 209q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(170 213) rotate(6.5) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(2 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(4 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q91 114 82 124" fill="none" stroke-width="17"/><path d="M100 101Q91 114 82 124" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M82 124Q93 133 104 146" fill="none" stroke-width="15"/><path d="M82 124Q93 133 104 146" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M90 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(104 146) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q163 116 170 126" fill="none" stroke-width="17"/><path d="M156 101Q163 116 170 126" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M170 126Q170.5 136.5 171 151" fill="none" stroke-width="15"/><path d="M170 126Q170.5 136.5 171 151" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M167.5 136.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(171 151) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(784 267) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      <path d="M113 150Q113 165 105 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 105 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M105 183Q102 198 95 224" fill="none" stroke-width="18"/><path d="M105 183Q102 198 95 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M100 189q4 3 10 1M91 209q4 3 10 0M90 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(95 220) rotate(-2) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 151 179" fill="none" stroke-width="21"/><path d="M143 150Q143 165 151 179" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M151 179Q154 194 161 217" fill="none" stroke-width="18"/><path d="M151 179Q154 194 161 217" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M146 185q4 3 10 1M157 202q4 3 10 0M156 209q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(161 213) rotate(2) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(2 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(4 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q92 116 84 126" fill="none" stroke-width="17"/><path d="M100 101Q92 116 84 126" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M84 126Q90 136 96 150" fill="none" stroke-width="15"/><path d="M84 126Q90 136 96 150" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 136l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(96 150) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q163 114 170 124" fill="none" stroke-width="17"/><path d="M156 101Q163 114 170 124" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M170 124Q168.5 134 167 148" fill="none" stroke-width="15"/><path d="M170 124Q168.5 134 167 148" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M165.5 134l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(167 148) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(16 523) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(-6 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88 103 76 113" fill="none" stroke-width="17"/><path d="M100 101Q88 103 76 113" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M76 113Q73 93.5 70 78" fill="none" stroke-width="15"/><path d="M76 113Q73 93.5 70 78" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M70 93.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(70 78) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167.5 115 179 125" fill="none" stroke-width="17"/><path d="M156 101Q167.5 115 179 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M179 125Q166 133 153 145" fill="none" stroke-width="15"/><path d="M179 125Q166 133 153 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M163 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(153 145) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(272 523) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 171" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 171" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 171Q104 186 99 208" fill="none" stroke-width="18"/><path d="M107 171Q104 186 99 208" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 177q4 3 10 1M95 193q4 3 10 0M94 200q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 204) rotate(19) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 178" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 178" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 178Q152 193 157 214" fill="none" stroke-width="18"/><path d="M149 178Q152 193 157 214" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 184q4 3 10 1M153 199q4 3 10 0M152 206q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 210) rotate(-19) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q87 94 74 104" fill="none" stroke-width="17"/><path d="M100 101Q87 94 74 104" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M74 104Q66 86.5 58 73" fill="none" stroke-width="15"/><path d="M74 104Q66 86.5 58 73" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M63 86.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(58 73) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q168.5 94 181 104" fill="none" stroke-width="17"/><path d="M156 101Q168.5 94 181 104" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M181 104Q188.5 85.5 196 71" fill="none" stroke-width="15"/><path d="M181 104Q188.5 85.5 196 71" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M185.5 85.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(196 71) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(528 523) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q83 101 66 111" fill="none" stroke-width="17"/><path d="M100 101Q83 101 66 111" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M66 111Q56.5 109 47 111" fill="none" stroke-width="15"/><path d="M66 111Q56.5 109 47 111" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M53.5 109l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(47 111) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q173 101 190 111" fill="none" stroke-width="17"/><path d="M156 101Q173 101 190 111" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M190 111Q199.5 109 209 111" fill="none" stroke-width="15"/><path d="M190 111Q199.5 109 209 111" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M196.5 109l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(209 111) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(784 523) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(5 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 -10.20000000000001) scale(1 1.1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q89.5 107 79 117" fill="none" stroke-width="17"/><path d="M100 101Q89.5 107 79 117" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M79 117Q75.5 106 72 99" fill="none" stroke-width="15"/><path d="M79 117Q75.5 106 72 99" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M72.5 106l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(72 99) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q166.5 107 177 117" fill="none" stroke-width="17"/><path d="M156 101Q166.5 107 177 117" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M177 117Q181 106 185 99" fill="none" stroke-width="15"/><path d="M177 117Q181 106 185 99" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M178 106l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(185 99) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+  <g transform="translate(16 779) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q167 115 178 125" fill="none" stroke-width="17"/><path d="M156 101Q167 115 178 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M178 125Q171.5 128.5 165 136" fill="none" stroke-width="15"/><path d="M178 125Q171.5 128.5 165 136" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M168.5 128.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(165 136) rotate(19) scale(.67)"/>
+      <use href="#bottle" transform="translate(168 122) rotate(8) scale(.73)"/>
+      <use href="#glove" transform="translate(169 131) scale(.55)"/>
+    </g>
+  </g>
+  <g transform="translate(272 779) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(4 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 30.600000000000005) scale(1 0.7)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q166 105 176 115" fill="none" stroke-width="17"/><path d="M156 101Q166 105 176 115" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M176 115Q164 102.5 152 94" fill="none" stroke-width="15"/><path d="M176 115Q164 102.5 152 94" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M161 102.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(152 94) rotate(19) scale(.67)"/>
+      <use href="#bottle" transform="translate(153 80) rotate(31) scale(.73)"/>
+      <use href="#glove" transform="translate(154 89) scale(.55)"/>
+    </g>
+  </g>
+  <g transform="translate(528 779) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(0 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 0) scale(1 1)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q166 118 176 128" fill="none" stroke-width="17"/><path d="M156 101Q166 118 176 128" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M176 128Q171 137.5 166 151" fill="none" stroke-width="15"/><path d="M176 128Q171 137.5 166 151" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M168 137.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(166 151) rotate(19) scale(.67)"/>
+      <use href="#bottle" transform="translate(169 137) rotate(14) scale(.73)"/>
+      <use href="#glove" transform="translate(170 146) scale(.55)"/>
+    </g>
+  </g>
+  <g transform="translate(784 779) scale(.87)" stroke="#23283b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <path d="M113 150Q113 165 107 183" fill="none" stroke-width="21"/><path d="M113 150Q113 165 107 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M107 183Q104 198 99 224" fill="none" stroke-width="18"/><path d="M107 183Q104 198 99 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M102 189q4 3 10 1M95 209q4 3 10 0M94 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(99 220) rotate(0) scale(-.78 .78)"/>
+      <path d="M143 150Q143 165 149 183" fill="none" stroke-width="21"/><path d="M143 150Q143 165 149 183" fill="none" stroke="url(#blue)" stroke-width="15"/><path d="M149 183Q152 198 157 224" fill="none" stroke-width="18"/><path d="M149 183Q152 198 157 224" fill="none" stroke="url(#red)" stroke-width="13"/><path d="M144 189q4 3 10 1M153 209q4 3 10 0M152 216q5 3 10 0" fill="none" stroke="#762c3d" stroke-width="1.4"/>
+        <use href="#foot" transform="translate(157 220) rotate(0) scale(.78 .78)"/>
+      <use href="#chest"/>
+      <g transform="rotate(-6 128 76) translate(57 3) scale(.55)">
+        <use href="#mask"/>
+        <g transform="translate(0 14.280000000000001) scale(1 0.86)">
+          <use href="#lens-eye"/>
+          <use href="#lens-eye" transform="translate(256 0) scale(-1 1)"/>
+        </g>
+      </g>
+      <path d="M100 101Q88.5 115 77 125" fill="none" stroke-width="17"/><path d="M100 101Q88.5 115 77 125" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M77 125Q90 133 103 145" fill="none" stroke-width="15"/><path d="M77 125Q90 133 103 145" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M87 133l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(103 145) rotate(-19) scale(.67)"/>
+      <path d="M156 101Q164.5 111 173 121" fill="none" stroke-width="17"/><path d="M156 101Q164.5 111 173 121" fill="none" stroke="url(#blue)" stroke-width="12"/><path d="M173 121Q156 105.5 139 94" fill="none" stroke-width="15"/><path d="M173 121Q156 105.5 139 94" fill="none" stroke="url(#red)" stroke-width="10.5"/><path d="M153 105.5l6 4" fill="none" stroke="#762c3d" stroke-width="1.35"/>
+        <use href="#glove" transform="translate(139 94) rotate(19) scale(.67)"/>
+      
+    </g>
+  </g>
+</svg>

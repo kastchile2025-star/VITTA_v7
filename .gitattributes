@@ -1,0 +1,7 @@
+# Text files are stored and checked out with LF, also on Windows.
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.woff2 binary
+*.docx binary

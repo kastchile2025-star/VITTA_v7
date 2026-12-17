@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VITTA en navegador integrado",
+      "type": "editor-browser",
+      "request": "launch",
+      "url": "http://127.0.0.1:8001/",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "VITTA · Iniciar servidor local"
+    }
+  ]
+}

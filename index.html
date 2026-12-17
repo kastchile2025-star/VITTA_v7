@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VITTA — Planificador Nutricional, Calorías y Menú Semanal</title>
+  <meta name="description" content="Planificador nutricional local: diario de comidas, menú semanal, progreso y lista de compras." />
+  <meta name="theme-color" content="#065f46" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/vitta.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <!-- ES modules: main.js imports the rest. The docx library loads only when exporting to Word. -->
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- ==================== PRINT ONLY HEADER ==================== -->
+  <div class="hidden print-only-header border-b-2 border-emerald-600 pb-3 mb-5">
+    <h1 class="text-xl font-black tracking-tight text-emerald-900">VITTA — Plan Semanal y Lista de Compras</h1>
+    <p class="text-xs text-slate-500">Nutrición inteligente y bienestar diario · Generado desde VITTA</p>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand VITTA -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#10b981] via-[#0d9488] to-[#065f46] flex items-center justify-center text-white shadow-sm shadow-emerald-200">
+          <!-- Emblema Hoja Vital + Pulso -->
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.5 5.5C15.2 5.5 8.8 9.2 6.4 15.8C5.4 18.5 5.6 21.2 6.2 22.8C7.8 23.3 10.6 23.4 13.4 22.3C19.8 19.7 22.5 13.2 22.5 5.5Z" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.5 16.5H11.2L13.1 12.8L15.4 19.2L17.3 15.5H20.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-xl font-black tracking-wider text-slate-900 leading-none uppercase">VITTA</h1>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Nutrición inteligente y bienestar diario</p>
+          <p class="text-[10px] font-medium text-slate-400 mt-0.5 sm:hidden" id="header-today-label">Hoy</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation (5 Tabs) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl">
+        <button data-action="switchTab" data-tab="dashboard" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all">Resumen y Diario</button>
+        <button data-action="switchTab" data-tab="menu" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all">Menú Semanal</button>
+        <button data-action="switchTab" data-tab="progress" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all">Progreso</button>
+        <button data-action="switchTab" data-tab="profile" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all">Calculadora</button>
+        <button data-action="switchTab" data-tab="guide" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all">Guía Nutricional</button>
+      </nav>
+
+      <!-- Quick Goal Badge -->
+      <button data-action="switchTab" data-tab="profile" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-[#065f46] border border-emerald-200/80 text-xs font-extrabold hover:bg-emerald-100 transition flex-shrink-0">
+        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+        <span id="header-goal-badge">2000 kcal</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6 flex-1">
+    <div id="save-notice" class="save-notice" role="alert" hidden><span id="save-notice-text"></span> <button type="button" data-action="retrySave">Reintentar</button></div>
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: RESUMEN Y DIARIO DE COMIDAS                      -->
+    <!-- ======================================================= -->
+    <section id="tab-dashboard" class="tab-section space-y-6">
+      <!-- Date Selector Bar -->
+      <div class="diary-date-card bg-white rounded-3xl p-4 shadow-sm border border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
+        <div class="diary-date-controls flex flex-wrap items-center gap-2">
+          <button data-action="shiftSelectedDate" data-delta="-1" aria-label="Día anterior" class="diary-date-step px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">‹ <span>Anterior</span></button>
+          <button data-action="goToToday" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#065f46] text-xs font-extrabold transition">Hoy</button>
+          <button data-action="shiftSelectedDate" data-delta="1" aria-label="Día siguiente" class="diary-date-step px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"><span>Siguiente</span> ›</button>
+          <div class="date-field date-field--diary">
+            <input id="diary-date-input" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" aria-label="Fecha del diario, día, mes y año" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 focus:border-emerald-500 outline-none bg-slate-50" />
+            <input type="date" tabindex="-1" aria-hidden="true" />
+            <button type="button" aria-label="Abrir calendario del diario">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="diary-date-status text-xs font-semibold text-slate-500">
+          <span id="selected-date-pretty" class="font-bold text-slate-700">Hoy</span>
+          <span id="diary-day-status" aria-live="polite"></span>
+          <button type="button" id="diary-day-toggle" data-action="toggleDiaryDay">Cerrar día</button>
+        </div>
+      </div>
+
+      <div class="diary-toolbar">
+        <button type="button" data-action="openFoodModal" class="diary-primary">+ Registrar Alimento</button>
+        <button type="button" data-action="repeatYesterday" id="repeat-yesterday" class="diary-secondary" title="Copia las comidas del día anterior en los espacios vacíos">Repetir ayer</button>
+      </div>
+
+      <!-- Daily Summary Card: Ring + Macros -->
+      <div class="diary-summary bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70">
+        <div class="diary-summary-body flex lg:flex-row items-center gap-8">
+          <!-- Circular SVG Progress -->
+          <div class="diary-summary-ring relative flex-shrink-0 w-48 h-48 flex items-center justify-center">
+            <svg class="w-48 h-48" viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="76" stroke="#f1f5f9" stroke-width="14" fill="none" />
+              <circle id="cal-ring" class="progress-ring__circle" cx="90" cy="90" r="76" stroke="#10b981" stroke-width="14" stroke-linecap="round" fill="none" stroke-dasharray="477.52" stroke-dashoffset="477.52" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" id="cal-status-label">Restantes</span>
+              <span class="text-3xl font-extrabold text-slate-900 mt-0.5" id="cal-remaining">0</span>
+              <span class="text-xs font-medium text-slate-500">kcal</span>
+              <span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#065f46] text-[11px] font-bold" id="cal-percent">0%</span>
+            </div>
+          </div>
+
+          <!-- Right Side: Metrics + Macros + VITTA Score -->
+          <div class="diary-summary-content flex-1 w-full space-y-5">
+            <div class="diary-summary-heading flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">Resumen nutricional</h2>
+                <p class="text-xs text-slate-500" id="dashboard-goal-text">Meta calculada con Mifflin-St Jeor</p>
+              </div>
+              <div class="diary-summary-metrics flex items-center gap-3 sm:gap-4">
+                <div class="text-right">
+                  <p class="text-[10px] uppercase font-bold text-slate-400">Consumidas</p>
+                  <p class="text-lg font-extrabold text-emerald-600"><span id="cal-consumed">0</span> <span class="text-xs font-medium text-slate-400">kcal</span></p>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div class="text-right">
+                  <p class="text-[10px] uppercase font-bold text-slate-400">Meta Diaria</p>
+                  <p class="text-lg font-extrabold text-slate-800"><span id="cal-target">0</span> <span class="text-xs font-medium text-slate-400">kcal</span></p>
+                </div>
+                <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <!-- VITTA Score Badge -->
+                <div class="px-3.5 py-2 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/80 text-center">
+                  <p class="text-[10px] uppercase font-extrabold text-[#065f46]">Puntaje VITTA</p>
+                  <p class="text-lg font-black text-[#0d9488] leading-tight"><span id="daily-score-val">0</span><span class="text-xs font-semibold">/100</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Macro Bars -->
+            <div class="diary-macros grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-slate-50/90 rounded-2xl p-3.5 border border-slate-100">
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-sky-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Proteínas</span>
+                  <span class="text-slate-600"><span id="macro-p-val">0</span>/<span id="macro-p-target">0</span> g <span class="diary-macro-percent">(<span id="macro-p-pct">0</span>%)</span></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                  <div id="macro-p-bar" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="bg-slate-50/90 rounded-2xl p-3.5 border border-slate-100">
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-amber-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span class="diary-macro-full">Carbohidratos</span><span class="diary-macro-short" aria-hidden="true">Carbos</span></span>
+                  <span class="text-slate-600"><span id="macro-c-val">0</span>/<span id="macro-c-target">0</span> g <span class="diary-macro-percent">(<span id="macro-c-pct">0</span>%)</span></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                  <div id="macro-c-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="bg-slate-50/90 rounded-2xl p-3.5 border border-slate-100">
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-rose-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Grasas</span>
+                  <span class="text-slate-600"><span id="macro-f-val">0</span>/<span id="macro-f-target">0</span> g <span class="diary-macro-percent">(<span id="macro-f-pct">0</span>%)</span></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                  <div id="macro-f-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <section id="diary-upcoming" class="diary-upcoming" aria-labelledby="diary-upcoming-title" hidden>
+        <div>
+          <h3 id="diary-upcoming-title">Próxima comida</h3>
+          <p id="diary-upcoming-name"></p>
+        </div>
+        <button id="diary-upcoming-register" type="button" data-action="registerUpcomingMeal" class="diary-secondary">Registrar plato</button>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="diary-meals-title">
+        <h3 id="diary-meals-title" class="text-lg font-extrabold text-slate-900">Diario de comidas</h3>
+        <div id="meals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="diary-meals-footer"><button type="button" data-action="clearSelectedDayMeals" class="diary-secondary">Limpiar comidas del día</button></div>
+      </section>
+
+      <!-- Hydration + Habits Grid -->
+      <div class="diary-wellbeing grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Hydration -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg">💧</div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Hidratación Diaria</h3>
+                  <p class="text-xs text-slate-500">Meta: <span id="water-goal-liters" class="font-bold text-cyan-700">2 L</span> (<span id="water-goal-glasses">8</span> vasos)</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xl font-extrabold text-cyan-600" id="water-current-ml">0</span>
+                <span class="text-xs font-medium text-slate-400"> / <span id="water-goal-ml">2000</span> ml</span>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-4">
+              <div id="water-bar" class="h-full bg-gradient-to-r from-cyan-400 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div id="water-glasses" class="grid grid-cols-5 sm:grid-cols-6 gap-2 mb-5"></div>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+            <button data-action="adjustWater" data-delta="-250" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">− 250 ml</button>
+            <button data-action="adjustWater" data-delta="250" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold shadow-sm transition">+ 250 ml (1 vaso)</button>
+          </div>
+        </div>
+
+        <!-- Habits + Streak + Custom Habit -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">✅</div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Hábitos Saludables</h3>
+                  <p class="text-xs text-slate-500">Cumple ≥ 80% para mantener tu racha</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="habits-streak-badge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70 text-xs font-extrabold">🔥 0 días</span>
+                <span id="habits-counter" class="px-2.5 py-1 rounded-full bg-emerald-50 text-[#065f46] text-xs font-bold">0 / 5</span>
+              </div>
+            </div>
+            <div id="habits-list" class="space-y-2"></div>
+          </div>
+          <!-- Add Custom Habit -->
+          <form data-submit="addCustomHabit" class="flex gap-2 pt-3 mt-3 border-t border-slate-100">
+            <input id="new-habit-input" type="text" aria-label="Hábito propio" placeholder="Ej. Dormir 7–8 h" class="min-w-0 flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-xs font-medium" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">+ Hábito</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: MENÚ SEMANAL INTERACTIVO                         -->
+    <!-- ======================================================= -->
+    <section id="tab-menu" class="tab-section hidden space-y-6">
+      <!-- Hero -->
+      <div class="bg-gradient-to-br from-[#10b981] via-[#0d9488] to-[#065f46] rounded-3xl p-6 sm:p-7 text-white shadow-md no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Menú semanal</h2>
+            <p id="menu-prepare-note" class="text-emerald-50/95 text-sm mt-1 max-w-xl">
+              Porciones ajustadas a tus macros y a <strong id="menu-target-kcal">2000 kcal</strong> al día. El café habitual se calcula por taza.
+            </p>
+            <p id="menu-ready-note" class="hidden text-emerald-50/95 text-sm mt-1 max-w-xl">
+              Organiza los platos listos y ajusta los acompañamientos de cada día. La lista de compras se actualiza con tu menú.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button data-action="regenerateWeeklyMenu" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">🔄 Regenerar Semana</button>
+            <button type="button" data-action="openShoppingList" aria-haspopup="dialog" aria-controls="shopping-list-panel" class="px-4 py-2.5 rounded-xl bg-white text-[#065f46] hover:bg-emerald-50 text-xs font-extrabold shadow-sm transition">🛒 Lista de Compras</button>
+            <button data-action="printWeeklyPlan" class="px-3.5 py-2.5 rounded-xl bg-emerald-950/35 hover:bg-emerald-950/55 text-white text-xs font-bold transition">🖨️ Imprimir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/70 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tipo de menú</p>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl" role="group" aria-label="Tipo de menú">
+            <button type="button" data-menu-mode="prepare" data-action="setMenuMode" class="menu-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">Para preparar</button>
+            <button type="button" data-menu-mode="ready" data-action="setMenuMode" class="menu-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">Listos</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Estilo Alimentario</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-action="setDietStyle" data-style="balanced" class="style-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">🥗 Balanceado</button>
+            <button data-action="setDietStyle" data-style="high_protein" class="style-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">💪 Alto en Proteína</button>
+            <button data-action="setDietStyle" data-style="vegetarian" class="style-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">🌱 Vegetariano</button>
+            <button data-action="setDietStyle" data-style="mediterranean" class="style-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">🫒 Mediterráneo</button>
+          </div>
+        </div>
+        <div class="space-y-1.5 md:text-right">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Modo de Vista</p>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+            <button data-action="setWeeklyView" data-view="day" id="view-btn-day" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Vista por Día</button>
+            <button data-action="setWeeklyView" data-view="week" id="view-btn-week" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Semana Completa</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="ready-catalog" class="hidden bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 space-y-4 no-print">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <h3 class="text-lg font-extrabold text-slate-900">Buscar platos listos</h3>
+          <a href="https://www.lider.cl/v/platos-listos" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#065f46] underline">Ver catálogo en Lider.cl</a>
+        </div>
+        <div class="grid gap-2.5 sm:grid-cols-3">
+          <label class="text-xs font-bold text-slate-700">
+            Producto
+            <input id="ready-search" type="search" data-input="renderReadyCatalog" placeholder="Ej. garbanzos, merluza" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium" />
+          </label>
+          <label class="text-xs font-bold text-slate-700">
+            Equipo del plato principal
+            <select id="ready-method" data-change="renderReadyCatalog" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium">
+              <option value="">Todos</option>
+              <option value="microwave">Microondas</option>
+              <option value="oven">Horno</option>
+              <option value="airfryer">Freidora de aire</option>
+              <option value="cold">Sin calentar</option>
+            </select>
+          </label>
+          <label class="text-xs font-bold text-slate-700">
+            Día para agregar
+            <select id="ready-target-day" data-change="selectWeekDayFromList" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium"></select>
+          </label>
+        </div>
+        <div id="ready-results" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 max-h-80 overflow-y-auto pr-1"></div>
+      </section>
+
+      <dialog id="shopping-list-panel" aria-labelledby="shopping-title" class="bg-white rounded-3xl shadow-sm border border-emerald-200/80">
+        <div class="shopping-heading flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-slate-100">
+          <div>
+            <h3 id="shopping-title" class="text-lg font-extrabold text-slate-900">Lista de compras</h3>
+            <p id="shopping-summary" class="text-xs text-slate-500"></p>
+          </div>
+          <button type="button" data-action="closeDialog" autofocus class="no-print px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Cerrar ✕</button>
+        </div>
+        <div class="shopping-content p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap gap-2 no-print">
+            <button type="button" data-action="downloadShoppingList" data-format="docx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Descargar Word</button>
+            <button type="button" data-action="downloadShoppingList" data-format="xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Descargar Excel</button>
+            <button type="button" data-action="copyShoppingList" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#065f46] text-xs font-bold transition">Copiar lista</button>
+            <button type="button" data-action="clearCheckedShopping" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Desmarcar todo</button>
+            <label class="shop-people">Personas en casa
+              <input id="shopping-people" type="number" min="1" max="10" step="1" inputmode="numeric" required data-change="changeShoppingPeople" />
+            </label>
+          </div>
+          <p id="shopping-status" role="status" class="no-print text-xs font-semibold text-slate-700"></p>
+          <form data-submit="submitCustomShoppingItem" class="flex flex-col sm:flex-row gap-2 no-print">
+            <input id="custom-shop-input" type="text" required maxlength="120" aria-label="Producto extra" placeholder="Agregar ítem extra (ej. café en grano, limones…)" class="min-w-0 flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm" />
+            <select id="custom-shop-cat" aria-label="Categoría del producto extra" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none">
+              <option value="Frutas y Verduras">Frutas y Verduras</option>
+              <option value="Proteínas y Lácteos">Proteínas y Lácteos</option>
+              <option value="Cereales y Legumbres">Cereales y Legumbres</option>
+              <option value="Platos Listos y Congelados">Platos Listos y Congelados</option>
+              <option value="Despensa y Grasas Saludables" selected>Despensa y Grasas Saludables</option>
+            </select>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">+ Agregar</button>
+          </form>
+          <details class="shop-settings no-print">
+            <summary>Presupuesto y gasto semanal</summary>
+            <form data-submit="submitShoppingBudget" class="shop-setting-form">
+              <label for="shopping-budget">Presupuesto por semana ($)</label>
+              <input id="shopping-budget" type="text" inputmode="numeric" maxlength="12" placeholder="Sin límite" />
+              <button type="submit">Guardar presupuesto</button>
+            </form>
+            <form data-submit="submitWeeklySpending" class="shop-setting-form">
+              <label>Fecha de la semana <input id="shopping-spending-date" type="date" required data-change="showWeeklySpending" /></label>
+              <label>Gasto real total ($) <input id="shopping-spending-amount" type="text" inputmode="numeric" required maxlength="12" /></label>
+              <button type="submit">Guardar gasto</button>
+            </form>
+          </details>
+          <details id="cart-prices" class="shop-settings no-print">
+            <summary>Actualizar precios con tu carrito de Lider</summary>
+            <p class="text-xs text-slate-700">En la página de tu carrito en Lider selecciona todo (Ctrl+A), cópialo (Ctrl+C) y pégalo aquí. VITTA busca los productos de tu lista y te muestra los precios antes de guardarlos.</p>
+            <form data-submit="findCartPrices" class="shop-setting-form">
+              <textarea id="cart-prices-text" rows="4" required maxlength="200000" aria-label="Texto copiado del carrito de Lider"></textarea>
+              <button type="submit">Buscar precios</button>
+            </form>
+            <form id="cart-prices-result" data-submit="saveCartPrices" hidden></form>
+          </details>
+          <details id="shopping-pantry" class="shop-settings no-print">
+            <summary>Despensa y excedentes</summary>
+            <p class="text-xs text-slate-700">Abre el menú ⋯ de un producto para indicar lo que tienes. Para guardar un saldo estimado, marca los productos comprados y revisa las cantidades.</p>
+            <div id="shopping-pantry-preview"></div>
+          </details>
+          <details id="lider-cart-panel" class="shop-settings no-print">
+            <summary>Compra semanal en Lider.cl</summary>
+          <section id="lider-cart" class="rounded-2xl border border-emerald-200/80 bg-emerald-50 p-4" aria-label="Carrito de Lider">
+            <p class="text-xs text-slate-700">Agrega los productos pendientes al carrito desde el navegador donde ya iniciaste sesión en Lider.</p>
+            <p id="lider-cart-message" hidden role="status" class="text-sm font-semibold text-slate-900"></p>
+            <p id="lider-cart-error" hidden role="alert" class="text-xs font-semibold text-slate-700"></p>
+            <details id="lider-cart-manual" open hidden class="text-xs text-slate-700">
+              <summary class="cursor-pointer font-bold" id="lider-cart-manual-count">Comprar desde tu navegador</summary>
+              <p class="mt-1">Usa esta lista en el navegador donde ya iniciaste sesión en Lider, por ejemplo el de VS Code. Abre cada producto, agrégalo al carrito y pulsa Listo para marcarlo como comprado.</p>
+              <ul id="lider-cart-manual-rows"></ul>
+            </details>
+            <details id="lider-cart-settings" class="text-xs text-slate-700">
+              <summary class="cursor-pointer font-bold">Ajustar unidades o envases</summary>
+              <p class="mt-1">Usa el número de envases que quieres en el carrito. Puedes dejarlo vacío para elegir en Lider.</p>
+              <div id="lider-cart-options"></div>
+            </details>
+            <details id="lider-cart-auto" class="text-xs text-slate-700">
+              <summary class="cursor-pointer font-bold">Compra automática (experimental)</summary>
+              <p class="mt-1">VITTA abre su propia ventana de Chrome y agrega los productos por ti. Lider puede pedir ahí su verificación «Robot o humano» y no dejarte avanzar: si pasa, pulsa Detener y usa la lista de arriba.</p>
+              <button type="button" id="lider-cart-start" class="mt-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Hacer compra</button>
+              <div id="lider-cart-controls" hidden class="mt-2 flex flex-wrap gap-2">
+                <button type="button" id="lider-cart-continue" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Continuar</button>
+                <button type="button" id="lider-cart-cancel" class="px-4 py-2 rounded-xl bg-white text-slate-700 text-xs font-bold">Detener</button>
+              </div>
+              <details id="lider-cart-progress" hidden class="mt-2 text-xs text-slate-700">
+                <summary class="cursor-pointer font-bold" id="lider-cart-count"></summary>
+                <ul id="lider-cart-rows"></ul>
+              </details>
+            </details>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://www.lider.cl/lists" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#065f46] underline">Mi cuenta en Lider.cl</a>
+              <a href="https://www.lider.cl/cart" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#065f46] underline">Abrir carrito</a>
+              <a href="https://super.lider.cl/my-items" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#065f46] underline">Tus productos en Lider</a>
+            </div>
+          </section>
+          </details>
+          <div id="shopping-list-grid" class="shop-list"></div>
+        </div>
+        <div class="shop-footer">
+          <div id="shopping-save-notice" class="save-notice no-print" role="alert" hidden><span id="shopping-save-notice-text"></span> <button type="button" data-action="retrySave">Reintentar</button></div>
+          <div id="shopping-total" role="status"></div>
+        </div>
+      </dialog>
+
+      <!-- Day View -->
+      <div id="weekly-view-day" class="space-y-5">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 no-print" id="day-tabs-bar"></div>
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-card">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900" id="selected-day-title">Lunes</h3>
+            <div class="flex flex-wrap items-center gap-3 mt-1 text-xs font-semibold">
+              <span class="text-[#065f46] bg-emerald-50 px-2.5 py-0.5 rounded-full font-bold" id="day-summary-kcal">0 kcal</span>
+              <span class="text-slate-500">Cumplimiento dentro de ±10 % de la meta</span>
+            </div>
+            <ul id="day-summary-macros" class="flex flex-wrap gap-2 mt-2" aria-label="Metas diarias de macros"></ul>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button id="meal-times-toggle" type="button" data-action="toggleMealTimesEditor" aria-expanded="false" aria-controls="meal-times-editor" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#065f46] text-xs font-bold transition">Editar horarios</button>
+            <button data-action="applySelectedDayToDiary" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+              ✓ Aplicar este día al Diario (<span id="apply-target-date-label">Hoy</span>)
+            </button>
+          </div>
+        </div>
+        <form id="meal-times-editor" class="hidden no-print bg-white rounded-3xl p-5 shadow-sm border border-emerald-200/80 space-y-3" data-submit="saveMealTimes" data-input="clearValidity">
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900">Horarios del <span id="meal-times-day"></span></h4>
+            <p id="meal-times-format" class="text-xs text-slate-500">Formato de 24 horas, por ejemplo 13:30.</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <label class="text-xs font-bold text-slate-700">
+              Desayuno
+              <input name="desayuno" required inputmode="numeric" maxlength="5" placeholder="HH:MM" aria-describedby="meal-times-format" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium" />
+            </label>
+            <label class="text-xs font-bold text-slate-700">
+              Almuerzo
+              <input name="almuerzo" required inputmode="numeric" maxlength="5" placeholder="HH:MM" aria-describedby="meal-times-format" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium" />
+            </label>
+            <label class="text-xs font-bold text-slate-700">
+              Snacks
+              <input name="snacks" required inputmode="numeric" maxlength="5" placeholder="HH:MM" aria-describedby="meal-times-format" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium" />
+            </label>
+            <label class="text-xs font-bold text-slate-700">
+              Cena
+              <input name="cena" required inputmode="numeric" maxlength="5" placeholder="HH:MM" aria-describedby="meal-times-format" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium" />
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Guardar horarios</button>
+            <button type="button" data-action="closeMealTimesEditor" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">Cancelar</button>
+          </div>
+        </form>
+        <div id="day-meals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Full Week View -->
+      <div id="weekly-view-week" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70 flex flex-wrap items-center justify-between gap-4 print-card">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Promedio Diario Semanal</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-0.5" id="week-avg-kcal">0 kcal / día</p>
+            <p class="text-xs text-slate-500">Cumplimiento diario dentro de ±10 % de la meta</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700">Prot: <strong id="week-avg-p">0g</strong></span>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700">Carbs: <strong id="week-avg-c">0g</strong></span>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700">Grasas: <strong id="week-avg-f">0g</strong></span>
+          </div>
+        </div>
+        <div id="full-week-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: PROGRESO Y ESTADÍSTICAS                          -->
+    <!-- ======================================================= -->
+    <section id="tab-progress" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Progreso</h2>
+          <p class="text-sm text-slate-500">Calorías, hidratación, compras y evolución de peso.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-action="exportBackupJSON" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">⬇️ Exportar JSON</button>
+          <label class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer transition">
+            ⬆️ Importar JSON
+            <input type="file" accept="application/json" data-change="importBackupJSON" class="hidden" />
+          </label>
+          <button type="button" data-action="resetDemoData" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">↺ Cargar datos de ejemplo</button>
+          <button type="button" data-action="startFromScratch" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition">Empezar de cero</button>
+        </div>
+      </div>
+
+      <p id="server-sync-status" class="text-xs text-slate-600" role="status"></p>
+
+      <details class="progress-backups">
+        <summary>Copias automáticas</summary>
+        <div class="progress-backup-controls">
+          <label for="daily-backup-date">Copia guardada en este navegador</label>
+          <select id="daily-backup-date" disabled></select>
+          <button type="button" data-action="downloadDailyBackup" disabled>Descargar</button>
+          <button type="button" data-action="restoreDailyBackup" disabled>Restaurar</button>
+        </div>
+        <p id="daily-backup-status" role="status"></p>
+        <p>El servidor de VITTA también guarda una copia por día de la última semana en la carpeta <code>respaldos</code>, junto a <code>estado.json</code>, en <code>%LOCALAPPDATA%\VITTA</code>.</p>
+      </details>
+
+      <div class="progress-period">
+        <label for="progress-period">Período</label>
+        <select id="progress-period" data-change="setProgressPeriod">
+          <option value="7">7 días</option>
+          <option value="30">30 días</option>
+        </select>
+        <p id="progress-coverage"></p>
+      </div>
+
+      <!-- Progress metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Promedio calórico</p>
+          <p class="text-2xl font-extrabold text-emerald-600 mt-1" id="stat-avg-kcal">0 kcal</p>
+          <p class="text-xs text-slate-500 mt-0.5" id="stat-avg-macros-sub">P: 0g · C: 0g · G: 0g</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cumplimiento proteico</p>
+          <p class="text-2xl font-extrabold text-sky-600 mt-1" id="stat-protein-adherence">0%</p>
+          <p class="text-xs text-slate-500 mt-0.5" id="stat-avg-protein-g">Promedio: 0g / día</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hidratación media</p>
+          <p class="text-2xl font-extrabold text-cyan-600 mt-1" id="stat-avg-water">0 vasos</p>
+          <p class="text-xs text-slate-500 mt-0.5" id="stat-avg-water-l">0.0 L diarios</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/70">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Mejor racha de hábitos</p>
+          <p class="text-2xl font-extrabold text-amber-600 mt-1" id="stat-best-streak">🔥 0 días</p>
+          <p class="text-xs text-slate-500 mt-0.5" id="stat-habit-days">Esta semana: 0 / 7 días</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Calorías por día</h3>
+            <p class="text-xs text-slate-600">Franja de meta: <span id="chart-kcal-goal-lbl"></span>. Hoy aparece rayado mientras esté en curso.</p>
+          </div>
+          <span id="bar-chart-tooltip" role="status" class="progress-chart-status">Selecciona un día para ver su registro</span>
+        </div>
+        <div id="calories-bar-chart" class="w-full"></div>
+      </div>
+
+      <section class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-4" aria-labelledby="weekly-spend-title">
+        <h3 id="weekly-spend-title" class="text-base font-extrabold text-slate-900">Gasto registrado por semana</h3>
+        <div id="weekly-spend-chart"></div>
+      </section>
+
+      <!-- Weight Tracker & SVG Line Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-5">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Registro de Peso Corporal</h3>
+            <p class="text-xs text-slate-500">Variación acumulada: <strong id="weight-variation-lbl" class="text-emerald-600">0.0 kg</strong></p>
+          </div>
+
+          <form data-submit="addWeightEntry" class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="weight-date-input" class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Fecha</label>
+              <div class="date-field">
+                <input id="weight-date-input" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" required class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-emerald-500" />
+                <input type="date" tabindex="-1" aria-hidden="true" />
+                <button type="button" aria-label="Abrir calendario del peso">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18" /></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label for="weight-val-input" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Peso (kg)</label>
+              <input id="weight-val-input" type="number" step="0.1" min="30" max="250" required placeholder="73.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-emerald-500" />
+            </div>
+            <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">+ Guardar Registro de Peso</button>
+          </form>
+
+          <div id="weight-history-list" class="divide-y divide-slate-100 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Evolución del peso</h3>
+              <p class="text-xs text-slate-600">Peso registrado y promedio móvil de 3 mediciones.</p>
+            </div>
+            <span id="weight-latest-badge" class="px-3 py-1 rounded-full bg-emerald-50 text-[#065f46] text-xs font-extrabold">-- kg</span>
+          </div>
+          <form data-submit="saveWeightGoal" class="progress-weight-goal">
+            <label for="weight-goal-input">Meta de peso (kg)</label>
+            <input id="weight-goal-input" type="number" step="0.1" min="30" max="250" inputmode="decimal" />
+            <button type="submit">Guardar meta</button>
+          </form>
+          <p id="weight-forecast" class="text-sm text-slate-600" role="status"></p>
+          <div id="energy-estimate" class="progress-energy"></div>
+          <div id="weight-line-chart" class="w-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: CALCULADORA NUTRICIONAL                          -->
+    <!-- ======================================================= -->
+    <section id="tab-profile" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Calculadora nutricional</h2>
+        <p class="text-sm text-slate-500">Fórmula científica de <strong>Mifflin-St Jeor</strong> con piso mínimo saludable de 1200 kcal/día.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <form id="profile-form" data-input="previewProfileCalculations" data-submit="saveProfile" class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Sexo biológico</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="sex" value="male" class="peer sr-only" checked />
+                <div class="p-3 rounded-xl border border-slate-200 text-center text-sm font-semibold text-slate-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-[#065f46] transition">Hombre</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sex" value="female" class="peer sr-only" />
+                <div class="p-3 rounded-xl border border-slate-200 text-center text-sm font-semibold text-slate-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-[#065f46] transition">Mujer</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="input-age" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Edad (años)</label>
+              <input id="input-age" type="number" min="14" max="100" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="input-weight" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Peso (kg)</label>
+              <input id="input-weight" type="number" step="0.1" min="30" max="250" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="input-height" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Altura (cm)</label>
+              <input id="input-height" type="number" min="120" max="230" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-activity" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Nivel de actividad física</label>
+            <select id="input-activity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold bg-white">
+              <option value="1.2">Sedentario (oficina, poco ejercicio)</option>
+              <option value="1.375">Ligero (ejercicio suave 1–3 días/semana)</option>
+              <option value="1.55">Moderado (ejercicio moderado 3–5 días/semana)</option>
+              <option value="1.725">Activo (ejercicio intenso 6–7 días/semana)</option>
+              <option value="1.9">Muy activo (doble sesión o trabajo físico)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-goal" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Objetivo</label>
+              <select id="input-goal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold bg-white">
+                <option value="deficit">Perder grasa (−450 kcal)</option>
+                <option value="maintain">Mantener peso (Equilibrio)</option>
+                <option value="surplus">Ganar masa muscular (+300 kcal)</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-macro-split" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Distribución de Macros</label>
+              <select id="input-macro-split" data-change="toggleCustomMacrosBox" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm font-semibold bg-white">
+                <option value="standard">Balanceado</option>
+                <option value="high_protein">Alto en proteína</option>
+                <option value="low_carb">Bajo en carbohidratos</option>
+                <option value="custom">Personalizado (%)</option>
+              </select>
+              <p id="macro-split-description" class="text-xs text-slate-600 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Custom Macro Percentages Box -->
+          <div id="custom-macros-box" class="hidden bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Porcentajes Personalizados (deben sumar 100%)</span>
+              <span id="custom-macro-sum-badge" class="text-xs font-extrabold text-emerald-600">Total: 100%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-sky-700 mb-1">Proteína %</label>
+                <input id="custom-p-pct" type="number" min="10" max="60" value="30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-amber-700 mb-1">Carbos %</label>
+                <input id="custom-c-pct" type="number" min="10" max="70" value="40" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-rose-700 mb-1">Grasas %</label>
+                <input id="custom-f-pct" type="number" min="15" max="65" value="30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <details id="excluded-foods" class="excluded-foods">
+            <summary id="excluded-foods-summary">Alimentos que no comes</summary>
+            <p class="text-xs text-slate-600">El menú para preparar deja fuera los platos que los usan. Los platos fijados y el desayuno habitual no cambian.</p>
+            <div id="excluded-foods-options"></div>
+          </details>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">Guardar metas</button>
+        </form>
+
+        <!-- Live Results Card -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Tus requerimientos</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#065f46] text-[11px] font-bold">En vivo</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] font-bold uppercase text-slate-400">TMB (Basal)</p>
+              <p class="text-lg font-extrabold text-slate-800 mt-0.5"><span id="res-bmr">0</span> <span class="text-xs font-medium text-slate-400">kcal</span></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] font-bold uppercase text-slate-400">Gasto Total (TDEE)</p>
+              <p class="text-lg font-extrabold text-slate-800 mt-0.5"><span id="res-tdee">0</span> <span class="text-xs font-medium text-slate-400">kcal</span></p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-[#065f46] uppercase">Calorías Objetivo</p>
+              <p class="text-xs text-emerald-700/90 mt-0.5" id="res-goal-desc">Equilibrio diario</p>
+            </div>
+            <p class="text-2xl font-extrabold text-[#065f46]"><span id="res-target">0</span> <span class="text-xs font-semibold">kcal</span></p>
+          </div>
+          <div class="space-y-2.5 pt-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Reparto de Macronutrientes</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Proteínas</span>
+              <span class="font-bold text-slate-800" id="res-protein">0 g</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Carbohidratos</span>
+              <span class="font-bold text-slate-800" id="res-carbs">0 g</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-slate-600 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Grasas saludables</span>
+              <span class="font-bold text-slate-800" id="res-fats">0 g</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-cyan-700">Meta de Agua Diaria</span>
+            <span class="text-sm font-extrabold text-cyan-600" id="res-water">2 L (8 vasos)</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="reminders-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3" aria-labelledby="reminders-title">
+        <h3 id="reminders-title" class="text-base font-extrabold text-slate-900">Recordatorios</h3>
+        <p class="text-xs text-slate-600">Funcionan mientras VITTA esté abierto en el navegador. Las horas de las comidas se cambian en Menú → Editar horarios.</p>
+        <label><input type="checkbox" id="reminder-meals" data-change="toggleReminder" data-reminder="meals" /> Comidas, a la hora de tu menú si aún no las registraste</label>
+        <label><input type="checkbox" id="reminder-water" data-change="toggleReminder" data-reminder="water" /> Agua, cada 2 horas entre las 10:00 y las 20:00 si vas atrasado</label>
+        <p id="reminders-status" class="text-xs text-slate-600" role="status"></p>
+      </section>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 5: GUÍA NUTRICIONAL VITTA                           -->
+    <!-- ======================================================= -->
+    <section id="tab-guide" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Guía nutricional</h2>
+        <p class="text-sm text-slate-500">Principios prácticos y sostenibles para construir hábitos saludables sin dietas extremas.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">🥗</div>
+          <h3 class="text-base font-bold text-slate-900">El plato saludable</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Divide visualmente tu almuerzo y cena: <strong>50% verduras y vegetales</strong> variados de distintos colores, <strong>25% proteína magra</strong> (pollo, pescado, huevo, legumbres, tofu) y <strong>25% carbohidratos complejos</strong> (arroz integral, papa, camote). Añade una porción moderada de grasa saludable como palta o aceite de oliva.</p>
+        </article>
+        <article class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">✋</div>
+          <h3 class="text-base font-bold text-slate-900">Método de Porciones con la Mano</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5">
+            <li>• <strong>1 Palma:</strong> porción de proteína (pollo, pescado, carne magra, tofu).</li>
+            <li>• <strong>1 Puño cerrado:</strong> porción de verduras y ensaladas frescas o cocidas.</li>
+            <li>• <strong>1 Mano ahuecada (cuenco):</strong> carbohidratos (arroz, papa, legumbres).</li>
+            <li>• <strong>1 Pulgar:</strong> grasas saludables (aceite de oliva, palta, nueces).</li>
+          </ul>
+        </article>
+        <article class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">🍱</div>
+          <h3 class="text-base font-bold text-slate-900">Batch Cooking en 90 Minutos</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Dedica <strong>90 minutos un día a la semana</strong> para cocinar 2 bases de carbohidratos (papa, arroz integral o camote), 2 proteínas (pechuga de pollo, huevos duros o lentejas) y vegetales listos para ensamblar. Apóyate en la <strong>Lista de Compras VITTA</strong> para planificar tus compras sin desperdicios.</p>
+        </article>
+        <article class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">🏷️</div>
+          <h3 class="text-base font-bold text-slate-900">Lectura de Etiquetas</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Verifica siempre el tamaño de la porción y el número de porciones por envase. Los ingredientes se ordenan de mayor a menor peso: prioriza listas cortas, al menos <strong>3g de fibra</strong> por porción y evita productos donde azúcares o jarabes figuren entre los primeros 3 ingredientes.</p>
+        </article>
+        <article class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/70 space-y-3 md:col-span-2">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl">✨</div>
+          <h3 class="text-base font-bold text-slate-900">Alimentos de Alta Saciedad</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Prioriza alimentos ricos en <strong>proteína, fibra y agua</strong> como papa cocida, legumbres, huevos, yogur griego natural, avena, pescado, manzana y verduras de hoja verde. Combinar proteína + fibra en cada snack mantiene tu energía estable y evita picos de hambre.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-8 pb-4 text-center text-xs text-slate-400 no-print">
+    VITTA · Tu guía diaria de nutrición, hábitos y bienestar
+  </footer>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 px-1.5 py-1.5 no-print">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-action="switchTab" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <span class="text-base">📊</span>Diario
+      </button>
+      <button data-action="switchTab" data-tab="menu" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <span class="text-base">📅</span>Menú
+      </button>
+      <button data-action="switchTab" data-tab="progress" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <span class="text-base">📈</span>Progreso
+      </button>
+      <button data-action="switchTab" data-tab="profile" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <span class="text-base">🧮</span>Calc.
+      </button>
+      <button data-action="switchTab" data-tab="guide" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-xl text-[10px] font-bold transition">
+        <span class="text-base">📘</span>Guía
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: ADD FOOD ==================== -->
+  <dialog id="food-modal" class="vitta-modal no-print" aria-labelledby="food-modal-title">
+    <div class="bg-white rounded-3xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="food-modal-title" class="text-base font-extrabold text-slate-900">Registrar alimento</h3>
+          <p id="food-modal-date" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-action="closeFoodModal" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+
+      <div class="diary-modal-selection px-6 pt-4">
+        <label for="food-meal-select" class="text-xs font-bold text-slate-700">Comida</label>
+        <select id="food-meal-select">
+          <option value="desayuno">Desayuno</option><option value="almuerzo">Almuerzo</option>
+          <option value="cena">Cena</option><option value="snacks">Snacks</option>
+        </select>
+      </div>
+      <div id="food-mode-switch" class="px-6 pt-4">
+        <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+          <button id="mode-db-btn" data-action="setModalMode" data-mode="db" class="py-1.5 rounded-lg text-xs font-bold bg-white text-[#065f46] shadow-sm transition">Base de alimentos</button>
+          <button id="mode-custom-btn" data-action="setModalMode" data-mode="custom" class="py-1.5 rounded-lg text-xs font-bold text-slate-500 transition">Comida Personalizada</button>
+        </div>
+      </div>
+
+      <!-- DB Mode -->
+      <div id="modal-db-panel" class="p-6 flex-1 overflow-y-auto space-y-4">
+        <input id="food-search" type="search" aria-label="Buscar alimento" data-input="renderFoodSearch" placeholder="Buscar alimento" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm" />
+
+        <div id="selected-food-box" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 id="sel-food-name" class="text-sm font-bold text-slate-900">Alimento</h4>
+              <p id="sel-food-hint" class="text-[11px] text-slate-500">Porción estándar</p>
+            </div>
+            <button data-action="clearSelectedFood" class="text-xs font-semibold text-slate-400 hover:text-slate-600">Cambiar</button>
+          </div>
+          <!-- Portion Multipliers -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-action="applyMultiplier" data-multiplier="0.5" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#065f46] hover:bg-emerald-100">0.5x</button>
+            <button type="button" data-action="applyMultiplier" data-multiplier="1" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#065f46] hover:bg-emerald-100">1x</button>
+            <button type="button" data-action="applyMultiplier" data-multiplier="1.5" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#065f46] hover:bg-emerald-100">1.5x</button>
+            <button type="button" data-action="applyMultiplier" data-multiplier="2" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#065f46] hover:bg-emerald-100">2x</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <label for="sel-food-grams" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Cantidad</label>
+              <div class="diary-portion-fields">
+                <input id="sel-food-grams" type="number" min="0.1" step="0.1" max="2000" value="100" required data-input="updateSelectedFoodPreview" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm font-bold outline-none" />
+                <select id="sel-food-unit" aria-label="Unidad de medida" data-change="changeDbFoodUnit"></select>
+              </div>
+            </div>
+            <div class="text-right pt-4">
+              <p class="text-lg font-extrabold text-[#065f46]" id="sel-food-kcal">0 kcal</p>
+              <p class="text-[11px] font-semibold text-slate-500" id="sel-food-macros">P: 0g · C: 0g · G: 0g</p>
+            </div>
+          </div>
+          <button data-action="confirmAddDbFood" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">Añadir al Diario</button>
+        </div>
+
+        <div id="food-shortcuts"></div>
+        <div id="food-search-results" class="space-y-2"></div>
+      </div>
+
+      <!-- Custom Mode -->
+      <form id="modal-custom-panel" data-submit="confirmAddCustomFood" class="hidden p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label for="custom-name" class="block text-xs font-bold uppercase text-slate-500 mb-1">Nombre del plato o alimento</label>
+          <input id="custom-name" type="text" required maxlength="120" placeholder="Ej. Charquicán casero" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 outline-none text-sm" />
+        </div>
+        <div>
+          <label for="custom-qty" class="block text-xs font-bold uppercase text-slate-500 mb-1">Cantidad</label>
+          <div class="diary-portion-fields">
+            <input id="custom-qty" type="number" min="0.1" max="20000" step="0.1" value="1" required data-input="scaleEditedFood" />
+            <select id="custom-unit" aria-label="Unidad de la comida personalizada" data-change="resetEditedPortion">
+              <option value="porción">Porciones</option><option value="unidad">Unidades</option>
+              <option value="g">Gramos</option><option value="ml">Mililitros</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="custom-kcal" class="block text-xs font-bold uppercase text-slate-500 mb-1">Calorías totales (kcal)</label>
+            <input id="custom-kcal" type="number" min="0" max="15000" step="any" required data-input="resetEditedPortion" placeholder="380" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="custom-p" class="block text-xs font-bold uppercase text-slate-500 mb-1">Proteínas (g)</label>
+            <input id="custom-p" type="number" min="0" max="5000" step="any" value="0" required data-input="resetEditedPortion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="custom-c" class="block text-xs font-bold uppercase text-slate-500 mb-1">Carbohidratos (g)</label>
+            <input id="custom-c" type="number" min="0" max="5000" step="any" value="0" required data-input="resetEditedPortion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="custom-f" class="block text-xs font-bold uppercase text-slate-500 mb-1">Grasas (g)</label>
+            <input id="custom-f" type="number" min="0" max="5000" step="any" value="0" required data-input="resetEditedPortion" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+          </div>
+        </div>
+        <label class="diary-check"><input type="checkbox" id="custom-estimated" checked /> Valores estimados</label>
+        <label class="diary-check" id="custom-favorite-label"><input type="checkbox" id="custom-favorite" /> Guardar en favoritos</label>
+        <button id="custom-food-submit" type="submit" class="diary-primary w-full">Guardar Comida Personalizada</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: VER RECETA ==================== -->
+  <dialog id="recipe-modal" class="vitta-modal no-print" aria-labelledby="recipe-modal-title">
+    <div class="bg-white rounded-3xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span id="recipe-modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Receta VITTA</span>
+          <h3 id="recipe-modal-title" class="text-base font-extrabold text-slate-900 leading-snug">Título</h3>
+        </div>
+        <button type="button" data-action="closeRecipeModal" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+      <div class="vitta-modal-body p-6 overflow-y-auto space-y-5">
+        <figure id="recipe-modal-figure" class="hidden text-center">
+          <div class="recipe-photo-frame">
+            <img id="recipe-modal-photo" alt="" decoding="async" />
+          </div>
+          <figcaption id="recipe-modal-photo-caption" class="mt-1 text-xs text-slate-500">Imagen ilustrativa</figcaption>
+        </figure>
+        <a id="recipe-modal-product" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-bold text-[#065f46] underline">Ver receta de referencia</a>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <span id="recipe-modal-prep" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">⏱ 15 min</span>
+          <span id="recipe-modal-kcal" class="px-3 py-1 rounded-full bg-emerald-50 text-[#065f46]">0 kcal</span>
+          <span id="recipe-modal-macros" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700">P: 0g · C: 0g · G: 0g</span>
+        </div>
+        <div>
+          <h4 id="recipe-modal-ingredients-label" class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Ingredientes</h4>
+          <ul id="recipe-modal-ingredients" class="space-y-1.5 bg-slate-50 rounded-2xl p-4 border border-slate-100 text-xs sm:text-sm text-slate-700"></ul>
+        </div>
+        <div id="recipe-modal-sides" class="hidden">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Acompañamientos</h4>
+          <ul id="recipe-modal-sides-list" class="space-y-2 bg-emerald-50 rounded-2xl p-4 text-xs sm:text-sm text-slate-700"></ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Preparación Paso a Paso</h4>
+          <ol id="recipe-modal-steps" class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside"></ol>
+        </div>
+        <button data-action="addActiveRecipeToDiary" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+          + Añadir esta receta al Diario (<span id="recipe-add-meal-lbl">Desayuno</span>)
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="ready-sides-dialog" class="ready-sides-dialog no-print" aria-labelledby="ready-sides-title">
+    <form id="ready-sides-form" class="p-5 space-y-4" data-submit="saveReadySides">
+      <div>
+        <h3 id="ready-sides-title" class="text-lg font-extrabold text-slate-900">Editar acompañamientos</h3>
+        <p id="ready-sides-subtitle" class="text-sm text-slate-600 mt-1"></p>
+      </div>
+      <fieldset id="ready-sides-fields" class="space-y-2" aria-label="Acompañamientos y porciones"></fieldset>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-action="restoreSuggestedSides" class="text-xs font-bold text-[#065f46] underline">Cargar sugeridos</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-action="closeDialog" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Cancelar</button>
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Guardar cambios</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg">Mensaje</div>
+
+</body>
+</html>

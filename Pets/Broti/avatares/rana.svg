@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" aria-label="Rana, 16 poses">
+  <defs>
+    <linearGradient id="green" x2=".4" y2="1">
+      <stop stop-color="#c4d776"/><stop offset="1" stop-color="#8ba84a"/>
+    </linearGradient>
+    <linearGradient id="leg" x2=".3" y2="1">
+      <stop stop-color="#a3bc5b"/><stop offset="1" stop-color="#708d36"/>
+    </linearGradient>
+    <linearGradient id="chin" x2="0" y2="1">
+      <stop stop-color="#dce6a2"/><stop offset="1" stop-color="#b5c970"/>
+    </linearGradient>
+    <g id="hind">
+      <path d="M0-10C-7-29-27-35-35-20c-7 12 8 24 18 29-22 0-26 9-14 13 16 6 41 3 44-7 2-7-7-17-13-25z" fill="url(#leg)"/>
+      <path d="M-29 4q12 12 26 7" fill="none" stroke="#809d45" stroke-width="2"/>
+    </g>
+    <g id="paw">
+      <path d="M0 0q-7 15-4 29" fill="none" stroke-width="21"/>
+      <path d="M0 0q-7 15-4 29" fill="none" stroke="#a9be5b" stroke-width="14"/>
+      <path d="M-12 29q-3-5 0-7 3-2 6 4 0-6 4-6 3 0 3 6 3-4 6-1t-1 9q-9 8-18 1z" fill="#c2d77c" stroke-width="2.4"/>
+    </g>
+    <g id="foot">
+      <path d="M-7-5q3-12 10-8l3 6q9-5 13 0l-2 5q10 1 9 5-2 9-23 8-16 0-14-7z" fill="#a6bc60" stroke-width="2.7"/>
+    </g>
+    <g id="torso">
+      <path d="M93 150q34-18 69 1c23 15 33 48 18 65-8 12-28 15-51 15-30 0-55-7-58-24-7-26 3-43 22-57z" fill="url(#green)"/>
+      <path d="M103 174q21-13 45-1c15 9 21 31 15 44-12 13-54 12-70 0-8-9-5-34 10-43z" fill="url(#chin)" stroke="none"/>
+    </g>
+    <g id="head">
+      <path d="M54 88C35 52 55 24 81 25c20 0 34 16 36 33q13-2 25 0c5-19 18-33 37-33 29-1 46 32 27 62 24 18 36 45 24 67-15 30-55 41-101 41-44 0-84-12-101-37-15-24-3-52 26-70z" fill="url(#green)"/>
+      <path d="M25 131c7 28 47 48 105 47 52 0 87-16 102-43 0 20-19 44-55 53-40 10-86 7-119-9-21-11-33-27-33-48z" fill="#88a64a" opacity=".68" stroke="none"/>
+      <path d="M61 95q13-9 29-10m80 0q17 1 28 9" fill="none" stroke="#dfe9a3" stroke-width="3" opacity=".65"/>
+      <ellipse cx="57" cy="132" rx="15" ry="8" fill="#d4a381" opacity=".54" stroke="none"/>
+      <ellipse cx="199" cy="132" rx="15" ry="8" fill="#d4a381" opacity=".54" stroke="none"/>
+      <ellipse cx="119" cy="115" rx="2.4" ry="2" fill="#597537" stroke="none"/>
+      <ellipse cx="137" cy="115" rx="2.4" ry="2" fill="#597537" stroke="none"/>
+    </g>
+    <g id="eye">
+      <ellipse rx="22" ry="23" fill="#fffbea" stroke="#9cb65d" stroke-width="1.6"/>
+      <ellipse rx="11.5" ry="13" cy="2" fill="#273939" stroke="none"/>
+      <circle cx="-3.5" cy="-3.2" r="4" fill="white" stroke="none"/>
+    </g>
+    <g id="blinking">
+      <ellipse rx="22" ry="23" fill="#fffbea" stroke="#9cb65d" stroke-width="1.6"/>
+      <path d="M-11 6q11-17 22 0" fill="none" stroke="#32473c" stroke-width="3.5"/>
+    </g>
+    <g id="bottle">
+      <path d="M-11-13l4-5H7l4 5 2 25q0 8-6 8H-7q-6 0-6-8z" fill="#b2e7ec"/>
+      <path d="M-10 1q8-4 20 0v10q0 6-5 6H-5q-5 0-5-6z" fill="#56acc9" stroke="none"/>
+      <rect x="-8" y="-25" width="16" height="9" rx="3" fill="#356d84"/>
+      <path d="M-7-10v9" fill="none" stroke="#e1fbfa" stroke-width="2"/>
+    </g>
+  </defs>
+  <g transform="translate(18 15) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(0)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(274 15) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(0)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#blinking" transform="translate(81 59)"/>
+      <use href="#blinking" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(530 15) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(0)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(-8 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 54)"/>
+      <use href="#eye" transform="translate(178 55)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(786 15) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(0)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(6 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(89 59)"/>
+      <use href="#eye" transform="translate(186 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(18 271) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(87 203) rotate(10)"/>
+    <use href="#hind" transform="translate(169 203) rotate(10) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(113 220) scale(-1 1)"/>
+    <use href="#foot" transform="translate(141 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(38)"/><use href="#paw" transform="translate(156 184) rotate(38) scale(-1 1)"/>
+    <g transform="translate(21 0) scale(.94 1)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59) scale(.85 1)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(274 271) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(80 203) rotate(3)"/>
+    <use href="#hind" transform="translate(176 203) rotate(3) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(106 220) scale(-1 1)"/>
+    <use href="#foot" transform="translate(148 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(11.399999999999999)"/><use href="#paw" transform="translate(156 184) rotate(11.399999999999999) scale(-1 1)"/>
+    <g transform="translate(21 2) scale(.94 1)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59) scale(.85 1)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(530 271) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(67.5 203) rotate(-9.5)"/>
+    <use href="#hind" transform="translate(188.5 203) rotate(-9.5) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(93.5 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(160.5 220)"/>
+    <use href="#paw" transform="translate(98 184) rotate(-36.1)"/><use href="#paw" transform="translate(156 184) rotate(-36.1) scale(-1 1)"/>
+    <g transform="translate(21 0) scale(.94 1)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59) scale(.85 1)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(786 271) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(74.5 203) rotate(-2.5)"/>
+    <use href="#hind" transform="translate(181.5 203) rotate(-2.5) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(100.5 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(153.5 220)"/>
+    <use href="#paw" transform="translate(98 184) rotate(-9.5)"/><use href="#paw" transform="translate(156 184) rotate(-9.5) scale(-1 1)"/>
+    <g transform="translate(21 2) scale(.94 1)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59) scale(.85 1)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(18 527) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    
+    <g transform="rotate(-7 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    <use href="#paw" transform="translate(98 184) rotate(116)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    
+    
+  </g>
+  <g transform="translate(274 527) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(-20)"/>
+    <use href="#hind" transform="translate(179 203) rotate(20) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 216) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 218)"/>
+    
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M79 136c27 18 67 22 103-2-9 30-36 40-54 38-22-3-43-16-49-36z" fill="#657a3a"/><path d="M105 163q24-8 47 0-18 10-47 0z" fill="#dfaa8b" stroke="none"/>
+    </g>
+    <use href="#paw" transform="translate(98 184) rotate(132)"/><use href="#paw" transform="translate(156 184) rotate(-128) scale(-1 1)"/>
+    
+    
+  </g>
+  <g transform="translate(530 527) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    <use href="#paw" transform="translate(98 184) rotate(83)"/><use href="#paw" transform="translate(156 184) rotate(-83) scale(-1 1)"/>
+    
+    
+  </g>
+  <g transform="translate(786 527) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(32)"/><use href="#paw" transform="translate(156 184) rotate(-34) scale(-1 1)"/>
+    <g transform="rotate(6 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <ellipse cx="128" cy="147" rx="13" ry="16" fill="#566735"/><path d="M120 154q8-5 16 0" stroke="#d6a789" stroke-width="3" fill="none"/>
+    </g>
+    
+    
+    
+  </g>
+  <g transform="translate(18 783) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(43)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    <path d="M98 187Q107 199 96 188" fill="none" stroke-width="14"/><path d="M98 187Q107 199 96 188" fill="none" stroke-width="8" stroke="#a9be5b"/>
+    <use href="#bottle" transform="translate(88 179) rotate(-14)"/><ellipse cx="96" cy="188" rx="6" ry="5" fill="#c2d77c" stroke-width="2.3"/>
+    
+  </g>
+  <g transform="translate(274 783) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(84)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(-5 128 120)">
+      <use href="#head"/>
+      <use href="#blinking" transform="translate(81 59)"/>
+      <use href="#blinking" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    <path d="M98 187Q128 163 117 152" fill="none" stroke-width="14"/><path d="M98 187Q128 163 117 152" fill="none" stroke-width="8" stroke="#a9be5b"/>
+    <use href="#bottle" transform="translate(109 143) rotate(-39)"/><ellipse cx="117" cy="152" rx="6" ry="5" fill="#c2d77c" stroke-width="2.3"/>
+    
+  </g>
+  <g transform="translate(530 783) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(12)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(0 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 59)"/>
+      <use href="#eye" transform="translate(178 60)"/>
+      <path d="M68 133c9 22 31 34 60 34 28 0 52-12 60-34" fill="none" stroke="#668a46" stroke-width="4"/>
+    </g>
+    
+    <path d="M98 187Q94 223 83 212" fill="none" stroke-width="14"/><path d="M98 187Q94 223 83 212" fill="none" stroke-width="8" stroke="#a9be5b"/>
+    <use href="#bottle" transform="translate(75 203) rotate(13)"/><ellipse cx="83" cy="212" rx="6" ry="5" fill="#c2d77c" stroke-width="2.3"/>
+    
+  </g>
+  <g transform="translate(786 783) scale(.85)" stroke="#49683a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#hind" transform="translate(77 203) rotate(0)"/>
+    <use href="#hind" transform="translate(179 203) rotate(0) scale(-1 1)"/>
+    <use href="#torso"/>
+    <use href="#foot" transform="translate(103 225) scale(-1 1)"/>
+    <use href="#foot" transform="translate(151 225)"/>
+    <use href="#paw" transform="translate(98 184) rotate(0)"/><use href="#paw" transform="translate(156 184) rotate(0) scale(-1 1)"/>
+    <g transform="rotate(-8 128 120)">
+      <use href="#head"/>
+      <use href="#eye" transform="translate(81 55)"/>
+      <use href="#eye" transform="translate(178 56)"/>
+      <path d="M106 151q22 10 41-2" fill="none" stroke="#57783c" stroke-width="4"/>
+    </g>
+    
+    
+    <path d="M154 171q-9-10-19-8-5 5 7 13l5 8" fill="#aec569" stroke-width="2.5"/>
+  </g>
+</svg>

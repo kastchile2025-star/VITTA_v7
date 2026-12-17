@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" aria-label="DJ, 16 poses">
+  <defs>
+    <linearGradient id="hair" x2=".42" y2="1">
+      <stop stop-color="#dfff56"/><stop offset=".46" stop-color="#9ac737"/><stop offset="1" stop-color="#477b35"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".4" y2="1">
+      <stop stop-color="#ffe29d"/><stop offset=".64" stop-color="#edba5d"/><stop offset="1" stop-color="#cd8139"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x2=".5" y2="1">
+      <stop stop-color="#fff475"/><stop offset=".58" stop-color="#f1cf3f"/><stop offset="1" stop-color="#d09d2f"/>
+    </linearGradient>
+    <linearGradient id="pants" x2=".5" y2="1">
+      <stop stop-color="#75d987"/><stop offset=".5" stop-color="#36ad6e"/><stop offset="1" stop-color="#206b58"/>
+    </linearGradient>
+    <linearGradient id="shades" x2="0" y2="1">
+      <stop stop-color="#655057"/><stop offset=".45" stop-color="#684144"/><stop offset=".5" stop-color="#562531"/><stop offset="1" stop-color="#803e29"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".5" y2="1">
+      <stop stop-color="#f6e4c0"/><stop offset=".5" stop-color="#bdaf9d"/><stop offset="1" stop-color="#8d7c72"/>
+    </linearGradient>
+    <linearGradient id="sole" x2="0" y2="1">
+      <stop stop-color="#fff6da"/><stop offset="1" stop-color="#b0a6a6"/>
+    </linearGradient>
+    <linearGradient id="speaker" x2=".5" y2="1">
+      <stop stop-color="#69637c"/><stop offset=".56" stop-color="#343046"/><stop offset="1" stop-color="#1d2032"/>
+    </linearGradient>
+    <g id="leg">
+      <path d="M-9 0q7-8 16-3l3 31q0 13-9 17h-7q-6-2-6-10z" fill="url(#pants)" stroke-width="3.1"/>
+      <path d="M-12 31q11 4 22-1v8q-8 7-22 3z" fill="#ecc743" stroke="#886333" stroke-width="2.3"/>
+    </g>
+    <g id="shoe">
+      <path d="M-15-8q12 7 24-2 6 1 8 12l14 4q5 2 4 8-4 12-46 8-8-2-8-11z" fill="#cd4a3d" stroke-width="2.8"/>
+      <path d="M-19 10q20 8 53-2l2 6q-2 10-23 11H-9q-11-2-11-9z" fill="url(#sole)" stroke-width="2.1"/>
+      <path d="M0 0l14 5M-3 4l14 4m-16 0 13 3" fill="none" stroke="#fff3d3" stroke-width="2.2"/>
+    </g>
+    <g id="sleeve">
+      <path d="M1 1c-9 3-15 15-16 24-1 12 3 21 10 23 8 2 13-2 14-10l5-23C15 3 8-4 1 1z" fill="url(#hoodie)" stroke-width="3"/>
+      <path d="M-11 34q9 3 20-1l-2 8q-7 5-16 1z" fill="#c28d2a" stroke-width="1.8"/>
+      <path d="M-9 43q-3-7 3-9 5-2 6 4 4-3 8 0 4 5-2 11-7 7-13 3-4-3-2-9z" fill="url(#skin)" stroke-width="2.2"/>
+    </g>
+    <g id="torso">
+      <path d="M106 133q32-18 61 1c16 10 20 30 20 46-2 22-27 27-48 26-26 0-47-8-47-24 0-17 2-38 14-49z" fill="url(#hoodie)"/>
+      <path d="M109 136l28 28 24-30-10-1-14 18-18-18z" fill="#62a85d" stroke="#7c7a36" stroke-width="2.2"/>
+      <path d="M117 169q18 5 37 1l6 12q-16 9-47 2z" fill="#fee463" stroke="#d7ad38" stroke-width="2.2"/>
+      <path d="M95 179q46 12 89-3l1 8q-7 23-46 22-37-1-45-20z" fill="#d4a931" stroke="none" opacity=".6"/>
+    </g>
+    <g id="speaker-cone">
+      <circle r="19" fill="#8e8290" stroke="#49455a" stroke-width="2.6"/>
+      <circle r="15" fill="url(#speaker)" stroke="#27263b" stroke-width="2"/>
+      <circle r="6.2" fill="#89575d" stroke="#54465e" stroke-width="2"/>
+      <path d="M-12-7a14 14 0 0 1 19-6" fill="none" stroke="#c5b3bb" stroke-width="1.7" opacity=".7"/>
+    </g>
+    <g id="radio">
+      <path d="M-31-19v-11q0-6 7-6H21q8 0 8 6v12" fill="none" stroke="#544a49" stroke-width="7"/>
+      <path d="M-31-31q3-4 9-3h44" fill="none" stroke="#c8b6a5" stroke-width="2"/>
+      <path d="M-40-23h78q9 0 10 10v42q-2 10-11 10h-78q-9 0-10-9v-47q2-6 11-6z" fill="url(#silver)"/>
+      <path d="M-50-13q-3-7 9-10h8v62h-9q-8-1-8-10z" fill="#887f8b" stroke-width="1.7"/>
+      <rect x="-26" y="-18" width="59" height="10" rx="3" fill="#373c48" stroke-width="1.4"/>
+      <path d="M-21-13h9m4 0h10m5 0h8" stroke="#9cc278" stroke-width="1.7"/>
+      <circle cx="28" cy="-13" r="1.9" fill="#e66b44" stroke="none"/>
+      <use href="#speaker-cone" transform="translate(-23 13) scale(.84)"/>
+      <use href="#speaker-cone" transform="translate(25 13) scale(.84)"/>
+      <circle cx="1" cy="19" r="2.4" fill="#625360" stroke="none"/>
+    </g>
+    <g id="head">
+      <path d="M82 80c-5-33 26-59 58-60 35-1 58 20 63 51 5 29-17 51-45 55-30 3-70-14-76-46z" fill="url(#hair)" stroke="#486834" stroke-width="3.3"/>
+      <path d="M90 75q10-15 23-19l70-3q17 12 20 33l-1 30c-3 23-24 39-55 40-30 1-54-14-60-40-5-3-11-7-11-14 0-8 6-9 12-5z" fill="url(#skin)" stroke-width="3.2"/>
+      <path d="M82 100q5-4 8 6" fill="none" stroke="#ba793f" stroke-width="2.2"/>
+      <path d="M95 88c-4-18 5-30 16-45 9-12 13-25 24-33 7 0 9 14 3 28 15 0 24-9 30-17 4-6 7-12 12-13 9 4 6 18 1 29 10-3 18-10 24-17 6 5 5 17-1 27-10 18-27 29-42 28-12 2-21-2-28-10-5 14-22 22-39 23z" fill="url(#hair)" stroke="#4a7434" stroke-width="3.1"/>
+      <path d="M111 57q18-17 22-38m20 35q18-10 25-26m7 24q12-5 17-13" fill="none" stroke="#e7fa9a" stroke-width="3.3" opacity=".7"/>
+      <path d="M146 113q7-2 10 2" fill="none" stroke="#ae7141" stroke-width="2"/>
+      <ellipse cx="185" cy="122" rx="8" ry="4" fill="#e89a54" opacity=".65" stroke="none"/>
+    </g>
+    <g id="glasses">
+      <path d="M88 87l18-1m83 0 12 4m-55 4q7-10 16-2" fill="none" stroke="#ad6b2b" stroke-width="7"/>
+      <path d="M106 82q13-5 31-2c11 3 14 9 13 21-2 12-14 19-26 19-16-1-24-10-25-22 0-8 1-13 7-16z" fill="url(#shades)" stroke="#ffce43" stroke-width="5.4"/>
+      <path d="M165 81q13-3 27 3c8 4 8 12 7 19-1 12-10 18-23 18-14-1-22-9-22-21 0-9 4-15 11-19z" fill="url(#shades)" stroke="#ffce43" stroke-width="5.4"/>
+      <path d="M107 87q9-4 24-3l-7 8-17 1zm57 0q9-4 21 0l-5 7-17-1z" fill="#fff0ca" opacity=".63" stroke="none"/>
+    </g>
+    <g id="bottle">
+      <path d="M-10-12l4-5H6l4 5 2 24q0 8-6 8H-6q-6 0-6-8z" fill="#a9e1e9"/>
+      <path d="M-9 1q7-3 18 0v10q0 6-4 6H-5q-4 0-4-6z" fill="#4aa8c4" stroke="none"/>
+      <rect x="-8" y="-25" width="16" height="9" rx="3" fill="#28647e"/>
+    </g>
+  </defs>
+  <g transform="translate(18 16) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(0 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(274 16) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(2 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 2)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(530 16) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(-9 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(-4 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(786 16) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(6 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(5 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(18 272) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(132 181) rotate(-9)"/>
+      <use href="#leg" transform="translate(154 181) rotate(9)"/>
+      <use href="#shoe" transform="translate(137 218) rotate(9) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(145 224) rotate(-9)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(-8)"/><use href="#sleeve" transform="translate(172 145) rotate(-10) scale(-1 1)"/>
+      <use href="#radio" transform="translate(71 174) rotate(-6.428571428571429) scale(.94)"/>
+      <g transform="rotate(3 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 93 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 93 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="93" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(274 272) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      <use href="#leg" transform="translate(127.33333333333333 181) rotate(-2)"/>
+      <use href="#leg" transform="translate(158.66666666666666 181) rotate(2)"/>
+      <use href="#shoe" transform="translate(123 218) rotate(2) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(159 224) rotate(-2)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(66.33333333333333 176) rotate(-8.428571428571429) scale(.94)"/>
+      <g transform="rotate(3 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 88.33333333333333 146" fill="none" stroke-width="15"/><path d="M109 149Q95 140 88.33333333333333 146" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="88.33333333333333" cy="146" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(530 272) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(120.33333333333333 181) rotate(8.5)"/>
+      <use href="#leg" transform="translate(165.66666666666666 181) rotate(-8.5)"/>
+      <use href="#shoe" transform="translate(102 224) rotate(-8.5) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(180 218) rotate(8.5)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(8)"/><use href="#sleeve" transform="translate(172 145) rotate(10) scale(-1 1)"/>
+      <use href="#radio" transform="translate(59.333333333333336 174) rotate(-11.428571428571429) scale(.94)"/>
+      <g transform="rotate(3 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 81.33333333333334 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 81.33333333333334 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="81.33333333333334" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(786 272) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      <use href="#leg" transform="translate(124.33333333333333 181) rotate(2.5)"/>
+      <use href="#leg" transform="translate(161.66666666666666 181) rotate(-2.5)"/>
+      <use href="#shoe" transform="translate(114 224) rotate(-2.5) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(168 218) rotate(2.5)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(63.333333333333336 176) rotate(-9.714285714285714) scale(.94)"/>
+      <g transform="rotate(3 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 85.33333333333334 146" fill="none" stroke-width="15"/><path d="M109 149Q95 140 85.33333333333334 146" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="85.33333333333334" cy="146" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(18 528) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      
+      <use href="#radio" transform="translate(64 188) rotate(-12) scale(.94)"/>
+      <g transform="rotate(-7 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      <use href="#sleeve" transform="translate(115 143) rotate(-5)"/><use href="#sleeve" transform="translate(172 145) rotate(-121) scale(-1 1)"/>
+      
+      
+      
+    </g>
+  </g>
+  <g transform="translate(274 528) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(20)"/>
+      <use href="#leg" transform="translate(160 181) rotate(-21)"/>
+      <use href="#shoe" transform="translate(119 216) rotate(-16) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 221) rotate(13)"/>
+      <use href="#torso"/>
+      
+      <use href="#radio" transform="translate(64 188) rotate(-12) scale(.94)"/>
+      <g transform="rotate(5 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      <use href="#sleeve" transform="translate(115 143) rotate(99)"/><use href="#sleeve" transform="translate(172 145) rotate(-114) scale(-1 1)"/>
+      
+      
+      
+    </g>
+  </g>
+  <g transform="translate(530 528) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      
+      <use href="#radio" transform="translate(64 188) rotate(-12) scale(.94)"/>
+      <g transform="rotate(-3 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      <use href="#sleeve" transform="translate(115 143) rotate(49)"/><use href="#sleeve" transform="translate(172 145) rotate(-83) scale(-1 1)"/>
+      
+      
+      
+    </g>
+  </g>
+  <g transform="translate(786 528) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(18)"/><use href="#sleeve" transform="translate(172 145) rotate(-32) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(6 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <ellipse cx="151" cy="133" rx="8" ry="9" fill="#633846" stroke-width="2.4"/><path d="M146 137q5-4 9 0" stroke="#d87b7b" fill="none" stroke-width="2"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      
+    </g>
+  </g>
+  <g transform="translate(18 784) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(61 181) rotate(-9) scale(.94)"/>
+      <g transform="rotate(0 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      
+      <path d="M171 152q24 14 7 34" fill="none" stroke-width="15"/><path d="M171 152q24 14 7 34" fill="none" stroke="#f1cf3f" stroke-width="9"/>
+      <use href="#bottle" transform="translate(178 177) rotate(12)"/><ellipse cx="184" cy="187" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(274 784) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(61 181) rotate(-9) scale(.94)"/>
+      <g transform="rotate(5 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 2)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      
+      <path d="M171 152q24 14 -9 3" fill="none" stroke-width="15"/><path d="M171 152q24 14 -9 3" fill="none" stroke="#f1cf3f" stroke-width="9"/>
+      <use href="#bottle" transform="translate(162 146) rotate(34)"/><ellipse cx="168" cy="156" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(530 784) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(61 181) rotate(-9) scale(.94)"/>
+      <g transform="rotate(0 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(0 0)"/>
+        <path d="M133 125q19 9 39-3c-1 11-10 19-19 19-9 0-17-5-20-16z" fill="#6b3344" stroke-width="2.2"/><path d="M136 127q15 7 31-1l-4 4q-14 7-23 1z" fill="#fff5df" stroke="none"/><path d="M145 137q8-5 15-3l-2 4q-8 2-13-1z" fill="#df807d" stroke="none"/>
+      </g>
+      
+      
+      <path d="M171 152q24 14 23 56" fill="none" stroke-width="15"/><path d="M171 152q24 14 23 56" fill="none" stroke="#f1cf3f" stroke-width="9"/>
+      <use href="#bottle" transform="translate(194 199) rotate(11)"/><ellipse cx="200" cy="209" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(786 784) scale(.84)" stroke="#554633" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#leg" transform="translate(126 181) rotate(0)"/>
+      <use href="#leg" transform="translate(160 181) rotate(0)"/>
+      <use href="#shoe" transform="translate(119 224) rotate(0) scale(-1 1)"/>
+      <use href="#shoe" transform="translate(163 224) rotate(0)"/>
+      <use href="#torso"/>
+      <use href="#sleeve" transform="translate(115 143) rotate(1)"/><use href="#sleeve" transform="translate(172 145) rotate(-2) scale(-1 1)"/>
+      <use href="#radio" transform="translate(65 174) rotate(-9) scale(.94)"/>
+      <g transform="rotate(-7 143 112)">
+        <use href="#head"/>
+        <use href="#glasses" transform="translate(-5 0)"/>
+        <path d="M142 135q9 4 17-1" stroke="#754735" stroke-width="2.5" fill="none"/>
+      </g>
+      
+      <path d="M109 149Q95 140 87 144" fill="none" stroke-width="15"/><path d="M109 149Q95 140 87 144" fill="none" stroke="#f0ca3e" stroke-width="10"/><ellipse cx="87" cy="144" rx="8" ry="6" fill="url(#skin)" stroke-width="2.1"/>
+      
+      <path d="M169 158q-11-9-11-15 2-4 6-2l7 6" fill="url(#skin)" stroke-width="2.1"/>
+    </g>
+  </g>
+</svg>

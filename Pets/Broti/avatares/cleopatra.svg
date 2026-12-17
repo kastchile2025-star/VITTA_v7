@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" aria-label="Cleopatra, 16 poses">
+  <defs>
+    <linearGradient id="hair" x2=".55" y2="1">
+      <stop stop-color="#63414a"/><stop offset=".48" stop-color="#46313d"/><stop offset="1" stop-color="#302834"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".3" y2="1">
+      <stop stop-color="#f2bb8d"/><stop offset="1" stop-color="#d48d6f"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".6" y2="1">
+      <stop stop-color="#ffec9e"/><stop offset=".46" stop-color="#edbe58"/><stop offset="1" stop-color="#bc7837"/>
+    </linearGradient>
+    <linearGradient id="linen" x2=".45" y2="1">
+      <stop stop-color="#fff8e2"/><stop offset=".6" stop-color="#eee1ca"/><stop offset="1" stop-color="#c8bdac"/>
+    </linearGradient>
+    <linearGradient id="wine" x2=".42" y2="1">
+      <stop stop-color="#bb5263"/><stop offset=".6" stop-color="#9e3e56"/><stop offset="1" stop-color="#713147"/>
+    </linearGradient>
+    <g id="sandal">
+      <path d="M-9-11q10-4 18-1l2 8 12 4q7 3 6 8-4 9-35 6-7-1-9-7z" fill="url(#skin)" stroke-width="2.8"/>
+      <path d="M-13 3q15-7 27-5l-1 9q-12-4-26 1zm-2 6q18 4 44-2-2 8-13 8H-5q-8-1-10-6z" fill="#724234" stroke-width="2"/>
+      <path d="M-4-2l3 8m7-10 2 8" fill="none" stroke="#efbd58" stroke-width="2.4"/>
+    </g>
+    <g id="cape">
+      <path d="M94 137q-13 8-24 9-17 3-30-11-6 41-14 63 20 18 66 16l23-20zm65 0q14 8 25 9 17 3 30-11 6 41 14 63-20 18-66 16l-23-20z" fill="url(#linen)" stroke-width="3.4"/>
+      <path d="M29 194q33 13 66 12m64 0q33 1 66-12" stroke="#ad4c5c" stroke-width="5" fill="none"/>
+      <path d="M47 150q12 31 5 48m157-48q-10 31-4 48" stroke="#c4b09c" stroke-width="2.3" fill="none"/>
+    </g>
+    <g id="dress">
+      <path d="M103 137q23-10 49 0c12 9 13 23 18 43l19 48q-28 10-62 8-35 0-62-10l19-51c4-18 7-30 19-38z" fill="url(#linen)" stroke-width="3.2"/>
+      <path d="M93 182q12 11 33 12 18 1 36-10l9 36q-35 12-80-1z" fill="#fff7e4" stroke="none" opacity=".68"/>
+      <path d="M99 183l-14 41m25-39-6 46m39-44 8 45m8-48 14 42" fill="none" stroke="#c2b29b" stroke-width="2.1"/>
+      <path d="M115 178q12 3 24 1l8 55q-18 5-37 2z" fill="url(#wine)" stroke="#7f4b3c" stroke-width="2.4"/>
+      <path d="M120 187l-3 43m17-44 6 44" fill="none" stroke="#e7b654" stroke-width="2.2"/>
+      <path d="M126 195l5 5-5 6-5-6zm1 14 5 5-5 6-5-6zm1 13 5 5-5 5-6-5z" fill="#efbf55" stroke="none"/>
+      <path d="M87 174q41 11 78-1l3 10q-42 13-86 0z" fill="url(#gold)" stroke-width="2.4"/>
+      <path d="M120 182l7-5 8 5-8 6z" fill="#aa3c55" stroke="#94603c" stroke-width="1.5"/>
+    </g>
+    <g id="arm">
+      <path d="M1 0c-10 6-16 14-19 24-3 11-2 20 4 25 8 6 18 3 20-7l7-25C16 6 9-3 1 0z" fill="url(#skin)" stroke-width="3"/>
+      <path d="M-19 29q11 5 27 1l-3 11q-10 5-23 0z" fill="url(#gold)" stroke="#8f5736" stroke-width="2.1"/>
+      <path d="M-10 34l5 4-5 4-4-4z" fill="#a64255" stroke="none"/>
+    </g>
+    <g id="ankh">
+      <path d="M-10-33c0-12 8-20 15-20s16 8 16 20c0 12-8 20-16 20S-10-21-10-33z" fill="none" stroke="#6f4836" stroke-width="9"/>
+      <path d="M5-13v78M-14-8h38" fill="none" stroke="#6f4836" stroke-width="11"/>
+      <path d="M-10-33c0-12 8-20 15-20s16 8 16 20c0 12-8 20-16 20S-10-21-10-33z" fill="none" stroke="#eac05d" stroke-width="5.7"/>
+      <path d="M5-13v78M-14-8h38" fill="none" stroke="url(#gold)" stroke-width="6.8"/>
+      <path d="M-5-40q4-9 10-9" fill="none" stroke="#fff0ac" stroke-width="2.3"/>
+    </g>
+    <g id="collar">
+      <path d="M96 140q27 11 63 0l13 14c-11 17-27 24-44 24-19 0-35-9-46-24z" fill="url(#gold)" stroke-width="2.2"/>
+      <path d="M91 150c13 11 24 16 37 16 15 0 27-6 37-16" fill="none" stroke="#a5445b" stroke-width="6.3"/>
+      <path d="M95 155q16 16 32 17 19 0 34-16" fill="none" stroke="#ffe4a1" stroke-width="2.3"/>
+      <path d="M108 155l5 6-5 6-5-6zm19 4 6 6-6 6-6-6zm20-3 5 5-5 6-6-6z" fill="#43a09c" stroke="#94633b" stroke-width="1.4"/>
+    </g>
+    <g id="head">
+      <path d="M54 81c4-24 18-42 41-51 17-7 49-9 67-2 26 9 43 31 48 55l4 66c-2 10-22 15-47 17h-65c-24 0-49-8-50-19z" fill="url(#hair)" stroke-width="3.8"/>
+      <path d="M73 82c11-24 40-27 54-27 24 0 46 8 58 29l11 51c-7 27-38 38-67 38-30 0-61-13-70-38z" fill="url(#skin)" stroke-width="3.2"/>
+      <path d="M60 133q-13-8-13 2 2 12 16 12m131-14q14-9 14 0-2 12-15 14" fill="url(#skin)" stroke-width="2.3"/>
+      <path d="M53 84c1-28 20-47 43-55 16-7 49-8 67 0 25 10 40 26 47 53l3 66q-13 13-32 11l-7-76-26-2-9-8-6 9-23 1-6-10-9 10-19 3-4 72q-15 2-26-10z" fill="url(#hair)" stroke-width="3.4"/>
+      <path d="M61 78Q70 45 99 35m61 3q21 12 27 37m-125 38 1 30m130-32 2 30" fill="none" stroke="#89606a" stroke-width="2.5" opacity=".75"/>
+      <path d="M53 97q6 4 19 4m-20 8q7 4 19 4m111-12q13 0 27-4m-26 16q16 0 27-4" stroke="url(#gold)" stroke-width="5" fill="none"/>
+      <path d="M55 71c42-12 100-13 153-1l3 12c-56-13-111-12-159 1z" fill="url(#gold)" stroke-width="2.8"/>
+      <path d="M78 73l10-1m10-2 9-1m43 0 10 1m10 1 11 1" fill="none" stroke="#a84755" stroke-width="3.4"/>
+      <path d="M119 71q-10-13-6-21c4-6 10-4 10-9-3-5 2-9 7-9 8 0 12 7 8 12-1 3-5 4-3 7 8-4 13 5 9 13-4 7-8 10-15 10z" fill="url(#gold)" stroke="#785039" stroke-width="2.1"/>
+      <path d="M126 52q-2 12 3 20m-6-11 9 1m-7 5 7 1" fill="none" stroke="#a64b54" stroke-width="2"/>
+      <circle cx="131" cy="39" r="1.7" fill="#643d39" stroke="none"/>
+      <path d="M65 119l-3 14 7 5 6-5-5-14zm126 0l-4 14 7 5 6-5-4-14z" fill="url(#gold)" stroke-width="1.9"/>
+    </g>
+    <g id="eye">
+      <path d="M-15 3q7-14 18-12 8 0 13 8-2 11-15 13-11-1-16-9z" fill="#fff4d6" stroke="none"/>
+      <ellipse cx="2" cy="2" rx="8.3" ry="10" fill="#49313a" stroke="none"/>
+      <ellipse cx="0" cy="-1" rx="3.7" ry="4.1" fill="#fff9ea" stroke="none"/>
+      <path d="M-20-1l6 5q15-21 30-5" fill="none" stroke="#322c3d" stroke-width="3.2"/>
+      <path d="M-11-6q11-9 23-1" fill="none" stroke="#4a8c89" stroke-width="2.4"/>
+    </g>
+    <path id="blink" d="M-19 2l5 4q14-12 29-1" fill="none" stroke="#362e3d" stroke-width="3"/>
+    <g id="bottle">
+      <path d="M-10-12l4-5H6l4 5 2 24q0 8-6 8H-6q-6 0-6-8z" fill="#a9e1e9"/>
+      <path d="M-9 1q7-3 18 0v10q0 6-4 6H-5q-4 0-4-6z" fill="#4aa8c4" stroke="none"/>
+      <rect x="-8" y="-25" width="16" height="9" rx="3" fill="#28647e"/>
+    </g>
+  </defs>
+  <g transform="translate(18 14) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(274 14) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#blink" transform="translate(101 113)"/>
+        <use href="#blink" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(530 14) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(-7 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 109)"/>
+        <use href="#eye" transform="translate(157 109) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(786 14) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(5 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(106 113)"/>
+        <use href="#eye" transform="translate(162 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(18 270) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 -1)">
+      
+      <use href="#sandal" transform="translate(120 224) rotate(5.333333333333333) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(131 229) rotate(-5.333333333333333)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(-8)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(2 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(105 113)"/>
+        <use href="#eye" transform="translate(161 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(198.2 161) rotate(4)"/>
+      <path d="M164 151q8 9 34.19999999999999 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 34.19999999999999 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="201.2" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(274 270) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      
+      <use href="#sandal" transform="translate(108 224) rotate(1.3333333333333333) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(143 229) rotate(-1.3333333333333333)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(-2)"/><use href="#arm" transform="translate(158 143) rotate(-2) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(2 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(105 113)"/>
+        <use href="#eye" transform="translate(161 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195.8 161) rotate(1)"/>
+      <path d="M164 151q8 9 31.80000000000001 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31.80000000000001 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198.8" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(530 270) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 -1)">
+      
+      <use href="#sandal" transform="translate(88 229) rotate(-5.333333333333333) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(163 224) rotate(5.333333333333333)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(8)"/><use href="#arm" transform="translate(158 143) rotate(8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(2 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(105 113)"/>
+        <use href="#eye" transform="translate(161 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(191.8 161) rotate(-4)"/>
+      <path d="M164 151q8 9 27.80000000000001 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 27.80000000000001 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="194.8" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(786 270) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 2)">
+      
+      <use href="#sandal" transform="translate(100 229) rotate(-1.3333333333333333) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(151 224) rotate(1.3333333333333333)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(2)"/><use href="#arm" transform="translate(158 143) rotate(2) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(2 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(105 113)"/>
+        <use href="#eye" transform="translate(161 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(194.2 161) rotate(-1)"/>
+      <path d="M164 151q8 9 30.19999999999999 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 30.19999999999999 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="197.2" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(18 526) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#cape"/>
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      
+      <use href="#collar"/>
+      <g transform="rotate(-7 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      <use href="#arm" transform="translate(98 143) rotate(115)"/><use href="#arm" transform="translate(158 143) rotate(-3) scale(-1 1)"/>
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(274 526) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#cape"/>
+      <use href="#sandal" transform="translate(104 220) rotate(-19) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 222) rotate(21)"/>
+      <use href="#dress"/>
+      
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M115 138q14 8 30-2-5 15-16 15-9 0-14-13z" fill="#8b4a55" stroke-width="2"/>
+      </g>
+      <use href="#arm" transform="translate(98 143) rotate(133)"/><use href="#arm" transform="translate(158 143) rotate(-129) scale(-1 1)"/>
+      <use href="#ankh" transform="translate(195 161) rotate(12)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(530 526) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      <use href="#cape"/>
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      <use href="#arm" transform="translate(98 143) rotate(81)"/><use href="#arm" transform="translate(158 143) rotate(-80) scale(-1 1)"/>
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(786 526) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(30)"/><use href="#arm" transform="translate(158 143) rotate(-33) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(5 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="129" cy="143" rx="7" ry="8" fill="#9b5360" stroke-width="2"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(195 161) rotate(7)"/>
+      <path d="M164 151q8 9 31 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 31 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="198" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      
+    </g>
+  </g>
+  <g transform="translate(18 782) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <path d="M164 151q18 8 12 32" fill="none" stroke-width="13"/><path d="M164 151q18 8 12 32" fill="none" stroke="#e5a77f" stroke-width="7"/>
+      <use href="#bottle" transform="translate(176 173) rotate(15)"/><ellipse cx="182" cy="181" rx="7" ry="5.6" fill="url(#skin)" stroke-width="1.9"/>
+      
+    </g>
+  </g>
+  <g transform="translate(274 782) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(4 128 117)">
+        <use href="#head"/>
+        <use href="#blink" transform="translate(101 113)"/>
+        <use href="#blink" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <path d="M164 151q18 8 -13 1" fill="none" stroke-width="13"/><path d="M164 151q18 8 -13 1" fill="none" stroke="#e5a77f" stroke-width="7"/>
+      <use href="#bottle" transform="translate(151 142) rotate(31)"/><ellipse cx="157" cy="150" rx="7" ry="5.6" fill="url(#skin)" stroke-width="1.9"/>
+      
+    </g>
+  </g>
+  <g transform="translate(530 782) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(0 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 113)"/>
+        <use href="#eye" transform="translate(157 113) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <path d="M164 151q18 8 26 56" fill="none" stroke-width="13"/><path d="M164 151q18 8 26 56" fill="none" stroke="#e5a77f" stroke-width="7"/>
+      <use href="#bottle" transform="translate(190 197) rotate(8)"/><ellipse cx="196" cy="205" rx="7" ry="5.6" fill="url(#skin)" stroke-width="1.9"/>
+      
+    </g>
+  </g>
+  <g transform="translate(786 782) scale(.84)" stroke="#5b3d3d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 0)">
+      
+      <use href="#sandal" transform="translate(104 229) rotate(0) scale(-1 1)"/>
+      <use href="#sandal" transform="translate(147 229) rotate(0)"/>
+      <use href="#dress"/>
+      <use href="#arm" transform="translate(98 143) rotate(6)"/><use href="#arm" transform="translate(158 143) rotate(-8) scale(-1 1)"/>
+      <use href="#collar"/>
+      <g transform="rotate(-6 128 117)">
+        <use href="#head"/>
+        <use href="#eye" transform="translate(101 110)"/>
+        <use href="#eye" transform="translate(157 110) scale(-1 1)"/>
+        <ellipse cx="94" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <ellipse cx="165" cy="130" rx="8" ry="4.1" fill="#d17b80" stroke="none" opacity=".57"/>
+        <path d="M116 138q12 12 26 0" fill="none" stroke="#815044" stroke-width="2.7"/>
+      </g>
+      
+      <use href="#ankh" transform="translate(197 161) rotate(7)"/>
+      <path d="M164 151q8 9 33 23" fill="none" stroke-width="13"/><path d="M164 151q8 9 33 23" fill="none" stroke="#edb38c" stroke-width="7"/>
+      <ellipse cx="200" cy="174" rx="7" ry="6" fill="url(#skin)" stroke-width="2"/>
+      <path d="M115 161q-9-8-6-12 3-4 7 0l6 9" fill="url(#skin)" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
