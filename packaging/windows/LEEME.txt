@@ -1,0 +1,12 @@
+VITTA portátil para Windows 10 y 11 de 64 bits (x64)
+
+1. Extrae el ZIP completo en una carpeta.
+2. Abre VITTA.exe. VITTA abre el diario en tu navegador predeterminado.
+3. Usa Mostrar mascota en la ventana de VITTA para abrir tu avatar.
+
+El paquete incluye el entorno de Python y no requiere permisos de administrador.
+La compra automática en Lider utiliza Google Chrome si está instalado.
+
+El diario, los respaldos y las preferencias se guardan en %LOCALAPPDATA%\VITTA
+en el equipo donde se ejecuta. Para trasladar tu diario a otro equipo puedes
+exportar el JSON desde Progreso e importarlo en VITTA en el otro equipo.

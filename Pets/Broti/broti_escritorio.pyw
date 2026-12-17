@@ -95,8 +95,8 @@ AVATARS = {
     ),
     "spider-man": Avatar(
         "Spider-Man", HERE / "avatares" / "spider-man.png",
-        BubblePalette(background="#172a45", text="#f2f5ff", accent="#ff8b91", shadow="#ba343c",
-                      accent_hover="#ffc0c1", secondary="#29486b", secondary_hover="#3a5877"),
+        BubblePalette(background="#282733", text="#f4eef3", accent="#ff9297", shadow="#be3f50",
+                      accent_hover="#ffc0c4", secondary="#3e4053", secondary_hover="#4c5068"),
     ),
     "mora": Avatar(
         "Mora", HERE / "avatares" / "mora.png",
@@ -128,7 +128,7 @@ MOVEMENT_LABELS = {
     "left": "Fijar a la izquierda",
     "right": "Fijar a la derecha",
 }
-VITTA_URL = "http://127.0.0.1:8001/"
+VITTA_URL = f"http://127.0.0.1:{int(os.environ.get('VITTA_PORT', '8001'))}/"
 # Keep the Windows startup registration, saved settings, and instance ID across the rename.
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_NAME = "Broti"
